@@ -42,3 +42,9 @@ Cloudflare Workers BuildsにGitHubリポジトリを接続し、次の設定を�
 接続後は `main` へのpushで自動的にビルド・デプロイされます。現在は仮公開用に [workers.dev](https://it-blog.st34-satoshi.workers.dev/) を有効にし、全ページに `noindex` を付けています。WordPressから独自ドメインを切り替える前に表示、動画、検索、サイトマップ、広告・アクセス解析を確認してください。切り替えは別途実施し、完了後は `workers_dev` の無効化と `noindex` の見直しが必要です。
 
 ローカルでCloudflareの配信動作を確認する場合は `npm run preview:cloudflare` を使います。GitHub ActionsではPRと `main` へのpush時にファイルサイズとサイト内参照を検査します。
+
+## 広告
+
+移行前のサイトと同じGoogle AdSenseのパブリッシャーID・広告枠を使用します。ビルド変数 `SITE_ENV=production` の `main` ビルドのみ広告枠を生成し、広告の読み込みは `it.stu345.com` 上に限定します。`workers.dev` やPRプレビューでは広告を配信しません。
+
+独自ドメインの切り替え後、Cloudflareの **Settings → Builds → Build variables and secrets** に `SITE_ENV=production` を設定して再ビルドし、AdSenseの管理画面で広告表示と `ads.txt` の状態を確認してください。検索登録用の `noindex` の解除は、本番切り替え時に別途必要です。
