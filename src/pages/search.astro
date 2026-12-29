@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts } from '../data/content';
+const searchData = JSON.stringify(posts.map(({slug,title,body})=>({slug,title,text:body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')}))).replace(/</g, '\\u003c');
+---
+<Base title="検索" noindex={true}><h1>サイト内検索</h1><form class="site-search" action="/search/" method="get" role="search"><input type="search" name="s" aria-label="検索キーワード"/><button type="submit">検索</button></form><p id="search-status" role="status">検索キーワードを入力してください。</p><ul id="search-results" class="entries"></ul><script type="application/json" id="search-data" is:inline set:html={searchData} /></Base>
+<script>
+const query = new URLSearchParams(location.search).get('s')?.trim() || '';
+const input = document.querySelector<HTMLInputElement>('main input[name="s"]');
+const status = document.getElementById('search-status');
+const list = document.getElementById('search-results');
+const data = document.getElementById('search-data');
+if (input) input.value = query;
+if (query && status && list && data?.textContent) {
+  const words = query.toLocaleLowerCase().split(/\s+/);
+  const posts: {slug:string,title:string,text:string}[] = JSON.parse(data.textContent);
+  const matches = posts.filter(post => {const haystack = (post.title + ' ' + post.text).toLocaleLowerCase();return words.every(word => haystack.includes(word));});
+  status.textContent = `「${query}」の検索結果: ${matches.length}件`;
+  for (const post of matches) {const li = document.createElement('li');const link = document.createElement('a');link.href = `/${post.slug}/`;link.textContent = post.title;li.append(link);list.append(li);}
+}
+</script>

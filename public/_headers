@@ -1,0 +1,4 @@
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:preview.:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
