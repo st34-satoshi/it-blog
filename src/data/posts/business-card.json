@@ -1,0 +1,30 @@
+{
+  "slug": "business-card",
+  "type": "post",
+  "title": "5分で名刺を作成して印刷する方法",
+  "date": "2024.03.06",
+  "updated": "2024.12.08",
+  "categories": [
+    {
+      "slug": "uncategorized",
+      "name": "未分類"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "business",
+      "name": "business"
+    },
+    {
+      "slug": "canva",
+      "name": "canva"
+    },
+    {
+      "slug": "card",
+      "name": "card"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image1.png",
+  "body": "<p class=\"wp-block-paragraph\">フリーランスになったことをきっかけに名刺を作った。Canvaでデザインを作ってラクスルで印刷すると簡単にあっという間にできる。100枚741円で印刷から郵送までできてお手頃だった。</p><p class=\"wp-block-paragraph\">YouTubeにも名刺の作り方を投稿しているので動画の方が見やすい方はこちらを見ていただきたいです。</p><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><div class=\"video-container\"><div class=\"video\"><iframe title=\"5分で名刺を作って印刷する方法！[たったの741円で100枚印刷できる]\" width=\"1256\" height=\"707\" src=\"https://www.youtube.com/embed/nebd2MAqySo?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen=\"\"></iframe></div></div></div></figure><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">デザインを決める</a></li><li><a href=\"#toc2\" tabindex=\"0\">印刷</a></li><li><a href=\"#toc3\" tabindex=\"0\">終わりに</a><ol><li><a href=\"#toc4\" tabindex=\"0\">追記</a></li></ol></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">デザインを決める</span></h2><p class=\"wp-block-paragraph\">名刺を作るためにまずはデザインを決める。Canvaのテンプレートで名刺を検索するとたくさん出てくるので気に入ったものを選ぶ。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"881\" height=\"705\" src=\"/wp-content/uploads/2024/03/canva-business-card.png\" alt=\"\" class=\"wp-image-71\" srcset=\"/wp-content/uploads/2024/03/canva-business-card.png 881w, /wp-content/uploads/2024/03/canva-business-card-300x240.png 300w, /wp-content/uploads/2024/03/canva-business-card-768x615.png 768w\" sizes=\"(max-width: 881px) 100vw, 881px\"></figure><p class=\"wp-block-paragraph\">テンプレートが決まったら名前やメールアドレスなどを変更してあっという間に完成！</p><p class=\"wp-block-paragraph\">自分だけのデザインにしたければ画像を加えたりフォントを変えたり好きなように編集できる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">印刷</span></h2><p class=\"wp-block-paragraph\">Canvaで印刷すると1,700円くらいかかる。</p><p class=\"wp-block-paragraph\">今回は<a href=\"https://raksul.com/businesscard/standard/\">ラクスルの通常サイズ名刺印刷</a>にする。料金は100枚で454円+送料200円。税込で741円だった。</p><p class=\"wp-block-paragraph\">発注してから４日後に名刺が100枚届いた。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">終わりに</span></h2><p class=\"wp-block-paragraph\">SNSなどで繋がることが多く名刺は少しダサいイメージもあったがやすく良い感じに作れたのでやってみてよかった。もしデザインを変えたくなってもすぐに印刷できそう！</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">追記</span></h3><p class=\"wp-block-paragraph\">だいたいでも住所は書いておいた方が良い。東京に住んでいるのか大阪かはわかったほうが話のネタになる。</p>",
+  "publishedAt": "2024-03-06T15:20:55+09:00"
+}

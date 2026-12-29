@@ -1,0 +1,30 @@
+{
+  "slug": "flourish",
+  "type": "post",
+  "title": "Flourishでアニメーショングラフを作る",
+  "date": "2024.10.08",
+  "updated": "2024.10.08",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "animation",
+      "name": "animation"
+    },
+    {
+      "slug": "flourish",
+      "name": "flourish"
+    },
+    {
+      "slug": "graph",
+      "name": "graph"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/10/ss-flourish-templates.png",
+  "body": "<p class=\"wp-block-paragraph\">SNSでグラフをアニメーションにしたものを見つけて面白そうなので自分でも作ってみた。</p><figure class=\"wp-block-video\"><video controls playsinline preload=\"metadata\" width=\"1280\" height=\"720\" data-video-parts=\"/media/video/flourish\" data-video-part-count=\"6\"></video><figcaption aria-live=\"polite\">動画を読み込んでいます。</figcaption></figure><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Flourishとは</a></li><li><a href=\"#toc2\" tabindex=\"0\">使い方</a><ol><li><a href=\"#toc3\" tabindex=\"0\">動画をダウンロード</a></li></ol></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li><li><a href=\"#toc5\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Flourishとは</span></h2><p class=\"wp-block-paragraph\">誰でもハイクオリティなデータの可視化ができる無料Webサービス。</p><p class=\"wp-block-paragraph\"><a href=\"https://flourish.studio/\">Flourish | Data Visualization &amp; Storytelling</a></p><p class=\"wp-block-paragraph\">グラフを作ったりアニメーション動画にしたりできる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">使い方</span></h2><p class=\"wp-block-paragraph\">Googleアカウントでログインできる。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"473\" src=\"/wp-content/uploads/2024/10/ss-flourish-templates-1024x473.png\" alt=\"\" class=\"wp-image-230\" srcset=\"/wp-content/uploads/2024/10/ss-flourish-templates-1024x473.png 1024w, /wp-content/uploads/2024/10/ss-flourish-templates-300x139.png 300w, /wp-content/uploads/2024/10/ss-flourish-templates-768x355.png 768w, /wp-content/uploads/2024/10/ss-flourish-templates-1536x710.png 1536w, /wp-content/uploads/2024/10/ss-flourish-templates.png 1662w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">多くのテンプレートが用意されているので好きなテンプレートを選ぶ。左のサイドバーでフィルタリングできる。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"857\" height=\"609\" src=\"/wp-content/uploads/2024/10/ss-flourish-graph.png\" alt=\"\" class=\"wp-image-231\" srcset=\"/wp-content/uploads/2024/10/ss-flourish-graph.png 857w, /wp-content/uploads/2024/10/ss-flourish-graph-300x213.png 300w, /wp-content/uploads/2024/10/ss-flourish-graph-768x546.png 768w\" sizes=\"(max-width: 857px) 100vw, 857px\"></figure><p class=\"wp-block-paragraph\">テンプレートを開くてすでにデータが用意されている。Previewでみたり右側のサイドバーで設定を変更することができる。</p><figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"405\" src=\"/wp-content/uploads/2024/10/ss-flourish-data-1024x405.png\" alt=\"\" class=\"wp-image-232\" srcset=\"/wp-content/uploads/2024/10/ss-flourish-data-1024x405.png 1024w, /wp-content/uploads/2024/10/ss-flourish-data-300x119.png 300w, /wp-content/uploads/2024/10/ss-flourish-data-768x304.png 768w, /wp-content/uploads/2024/10/ss-flourish-data.png 1302w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">Dataからデータの入力ができる。ExcelやSpreadsheetのデータをそのままコピペで使える。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">動画をダウンロード</span></h3><p class=\"wp-block-paragraph\">無料プランでは動画をダウンロードすることはできない。Preview画面を画面収録することで保存できる。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">グラフをアニメーションにするとテンションが上がって面白い。いろいろなデータで試してみたい。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://paiza.hatenablog.com/entry/2018/06/07/%EF%BB%BF%E8%AA%B0%E3%81%A7%E3%82%82%E8%B6%85%E3%83%8F%E3%82%A4%E3%82%AF%E3%82%AA%E3%83%AA%E3%83%86%E3%82%A3%E3%81%AA%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E5%8F%AF%E8%A6%96%E5%8C%96%E3%81%8C%E5%AE%9F\">誰でも超ハイクオリティなデータの可視化が実現できるWebサービス「Flourish」を使ってみた！ – paiza times</a></li></ul>",
+  "publishedAt": "2024-10-08T10:28:25+09:00"
+}

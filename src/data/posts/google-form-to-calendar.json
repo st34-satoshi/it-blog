@@ -1,0 +1,34 @@
+{
+  "slug": "google-form-to-calendar",
+  "type": "post",
+  "title": "Google Formからの入力をカレンダーに自動で追加する",
+  "date": "2024.07.05",
+  "updated": "2024.07.05",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "calendar",
+      "name": "calendar"
+    },
+    {
+      "slug": "form",
+      "name": "form"
+    },
+    {
+      "slug": "gas",
+      "name": "gas"
+    },
+    {
+      "slug": "googe",
+      "name": "googe"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">一般に公開しているフォームからの入力を自動で自分のカレンダーに追加できるようにしてみた。勝手に自分とのミーティングを組まれるときとかに使えそう。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">仕組み</a></li><li><a href=\"#toc2\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc3\" tabindex=\"0\">カレンダーを作成する</a></li><li><a href=\"#toc4\" tabindex=\"0\">formを作る</a></li><li><a href=\"#toc5\" tabindex=\"0\">formでイベントを受け取ったらカレンダーに自動で予定を入れる</a></li></ol></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">仕組み</span></h2><p class=\"wp-block-paragraph\">Google App Scriptで、formからイベントを発火させることができる。Google カレンダーにAPIでイベントを登録できるので、formから発火したイベントでカレンダーにイベントを登録する。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">やること</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">カレンダーを作成する</span></h3><p class=\"wp-block-paragraph\">Google カレンダーを開いて+ボタンから新しいカレンダーを作成する。</p><p class=\"wp-block-paragraph\">カレンダー設定-&gt;Access permissions for eventsから全ての人がカレンダーのイベントを見られるようにする。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">formを作る</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://docs.google.com/forms/u/0/\">Google Forms</a>の「+」から新しいフォームを作成する。</p><p class=\"wp-block-paragraph\">必要な項目を追加する。</p><h3 class=\"wp-block-heading\"><span id=\"toc5\">formでイベントを受け取ったらカレンダーに自動で予定を入れる</span></h3><p class=\"wp-block-paragraph\">formのメニューからscript editorを開く。</p><p class=\"wp-block-paragraph\">設定-&gt;Show “appsscript.json” manifest file in editorからappsscript.jsonを表示する。権限の関係で必要になる。</p><p class=\"wp-block-paragraph\">カレンダーに予定を追加する関数を作成する。</p><p class=\"wp-block-paragraph\">formのイベントを受け取る関数を作成する。Triggersでイベント受信時に関数が発火するように設定する。イベントタイプはon form submit。formから回答を入力してみて発火するか確かめる。</p>",
+  "publishedAt": "2024-07-05T09:48:16+09:00"
+}

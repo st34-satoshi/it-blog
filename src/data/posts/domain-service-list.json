@@ -1,0 +1,26 @@
+{
+  "slug": "domain-service-list",
+  "type": "post",
+  "title": "ドメイン管理サービス まとめ",
+  "date": "2024.02.16",
+  "updated": "2024.02.16",
+  "categories": [
+    {
+      "slug": "uncategorized",
+      "name": "未分類"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "domain",
+      "name": "domain"
+    },
+    {
+      "slug": "internet",
+      "name": "internet"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image.png",
+  "body": "<p class=\"wp-block-paragraph\">インターネットに詳しい人なら一人一つは持ちたいドメイン。ドメインを管理するサービスを実際に使ってみた感想も踏まえて比較する。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">ドメインとは</a><ol><li><a href=\"#toc2\" tabindex=\"0\">ドメインを取得してできること</a></li></ol></li><li><a href=\"#toc3\" tabindex=\"0\">ドメイン管理サービス</a><ol><li><a href=\"#toc4\" tabindex=\"0\">海外ドメイン管理サービス</a></li><li><a href=\"#toc5\" tabindex=\"0\">国内ドメイン管理サービス</a></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">ドメインとは</span></h2><p class=\"wp-block-paragraph\">ドメインはインターネットの住所と言われることが多いです。個人でドメインを取得することでインターネット上に個人の住所を持つことができます。例えばGoogleのドメインはgoogle.co.jpやgmail.comなどがあります。会社は会社ごとに一つ以上のドメインを取得することが多いです。Googleなどの大きな会社だとサービスごとにドメインを取得することが一般的です。</p><h3 class=\"wp-block-heading\"><span id=\"toc2\">ドメインを取得してできること</span></h3><p class=\"wp-block-paragraph\">ドメインを取得するとホームページ・ブログ・Webサイトなど公開することができます。Amebaブログなどのブログサービスを使えばドメインを取得せずにブログを書くこともできます。この場合はAmebaの住所にあるブログを賃貸しているイメージです。ドメインを取得することはその住所を所有することになります。</p><p class=\"wp-block-paragraph\">ドメインを取得すると個人のメールアドレスを作ることができます。キャリアのメールアドレスを使用するとドメインは固定されており、多くの人が同じサービスを使っているためメールアドレスもすでに使われている可能性が高く自由なメールアドレスを取得することは困難です。ドメインを個人で取得すると自分だけしか利用者がいないため他のユーザーを意識せず自由にメールアドレスを作成することができます。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">ドメイン管理サービス</span></h2><p class=\"wp-block-paragraph\">ドメイン管理システムはたくさんあるので海外で有名なサービスと国内で有名なサービスに分けてまとめます。ブログなどを書くために必要なレンタルサーバーとドメイン管理サービスが一体となっていることも多いですが、今回はドメイン管理サービス単体で比較します。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">海外ドメイン管理サービス</span></h3><p class=\"wp-block-paragraph\">海外のサービスを使うことに抵抗がなければ価格が安く機能も充実しているためおすすめです。日本語のドキュメントが不足している可能性もありますが、翻訳は簡単にできるのでそこまで困ることはないと思います。海外のサービスは全世界に向けて展開している場合が多いので日本だけのサービスより価格も品質も良いことが多いです。</p><ul class=\"wp-block-list\"><li><a href=\"https://www.cloudflare.com/ja-jp/products/registrar/\" data-type=\"link\" data-id=\"https://www.cloudflare.com/ja-jp/products/registrar/\">Cloudflare Registrar</a>: 2024年現在一番おすすめ</li><li><a href=\"https://aws.amazon.com/jp/route53/\" data-type=\"link\" data-id=\"https://aws.amazon.com/jp/route53/\">Amazon Route 53</a>: 企業として使うなら一番人気</li><li><a href=\"https://domains.google/\" data-type=\"link\" data-id=\"https://domains.google/\">Google Domains</a>: 2023年9月7日にSquarespaceが買収</li></ul><h3 class=\"wp-block-heading\"><span id=\"toc5\">国内ドメイン管理サービス</span></h3><ul class=\"wp-block-list\"><li><a href=\"https://domain.sakura.ad.jp/\" data-type=\"link\" data-id=\"https://domain.sakura.ad.jp/\">さくらインターネット</a>: 国内なら一番おすすめ</li><li><a href=\"https://muumuu-domain.com/\" data-type=\"link\" data-id=\"https://muumuu-domain.com/\">MuuMuu Domain</a>: GMOグループ…</li><li><a href=\"https://www.onamae.com/\" data-type=\"link\" data-id=\"https://www.onamae.com/\">お名前.com</a>: メールが大量に送られてくるのでおすすめはできない. GMOグループ</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc6\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://qiita.com/minorun365/items/790635f211a14ad6b4db\">Googleドメイン売却!? 良さげな移行先サービスを比較してみた #cloudflare – Qiita</a></li></ul>",
+  "publishedAt": "2024-02-16T15:47:39+09:00"
+}

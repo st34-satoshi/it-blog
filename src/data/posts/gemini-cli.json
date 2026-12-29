@@ -1,0 +1,26 @@
+{
+  "slug": "gemini-cli",
+  "type": "post",
+  "title": "Gemini CLIを使ってみる",
+  "date": "2025.07.02",
+  "updated": "2025.07.02",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ai",
+      "name": "ai"
+    },
+    {
+      "slug": "gemin",
+      "name": "gemin"
+    }
+  ],
+  "image": "/wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1.png",
+  "body": "<p class=\"wp-block-paragraph\">GoogleのAIモデル「Gemini」をCLIから使えるようになったとのことで、試してみる。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Gemini CLIとは</a></li><li><a href=\"#toc2\" tabindex=\"0\">導入方法</a></li><li><a href=\"#toc3\" tabindex=\"0\">使い方</a></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Gemini CLIとは</span></h2><p class=\"wp-block-paragraph\">Googleの生成AI「Gemini」をターミナルから扱えるようにする公式のCLIツール。</p><p class=\"wp-block-paragraph\">Anthropic社のClaudeと似たようなツールでローカル環境やサーバー上で実行できる。</p><p class=\"wp-block-paragraph\"><a href=\"https://github.com/google-gemini/gemini-cli\">google-gemini/gemini-cli: An open-source AI agent that brings the power of Gemini directly into your terminal.</a></p><h2 class=\"wp-block-heading\"><span id=\"toc2\">導入方法</span></h2><pre class=\"wp-block-code\"><code>npm install -g @google/gemini-cli</code></pre><p class=\"wp-block-paragraph\">`gemini`コマンドで実行できる。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"525\" src=\"/wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1-1024x525.png\" alt=\"\" class=\"wp-image-347\" srcset=\"/wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1-1024x525.png 1024w, /wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1-300x154.png 300w, /wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1-768x394.png 768w, /wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1-1536x787.png 1536w, /wp-content/uploads/2025/07/0353fd495c785e3b4c301b3dafb697d1.png 1549w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">色のテーマを選択しGoogleアカウントと連携する。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"340\" src=\"/wp-content/uploads/2025/07/d2af859d841aaf80ce944a3966f3074d-1024x340.png\" alt=\"\" class=\"wp-image-348\" srcset=\"/wp-content/uploads/2025/07/d2af859d841aaf80ce944a3966f3074d-1024x340.png 1024w, /wp-content/uploads/2025/07/d2af859d841aaf80ce944a3966f3074d-300x100.png 300w, /wp-content/uploads/2025/07/d2af859d841aaf80ce944a3966f3074d-768x255.png 768w, /wp-content/uploads/2025/07/d2af859d841aaf80ce944a3966f3074d.png 1451w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc3\">使い方</span></h2><p class=\"wp-block-paragraph\">geminiコマンドを実行して、自然言語で指示をする。画像の生成などはできない。主にプログラミングをしてもらう。こまめにユーザーからのフィードバックを聞いてくるので、良い感じ。</p><figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"480\" src=\"/wp-content/uploads/2025/07/cf096633e4054c327d6444d399487753-1024x480.png\" alt=\"\" class=\"wp-image-349\" srcset=\"/wp-content/uploads/2025/07/cf096633e4054c327d6444d399487753-1024x480.png 1024w, /wp-content/uploads/2025/07/cf096633e4054c327d6444d399487753-300x140.png 300w, /wp-content/uploads/2025/07/cf096633e4054c327d6444d399487753-768x360.png 768w, /wp-content/uploads/2025/07/cf096633e4054c327d6444d399487753.png 1497w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">今の段階だとAIが全て進めるよりはこまめに聞いてくれた方が生産性が高い気がする。</p><p class=\"wp-block-paragraph\">最後にどれくらい使ったかを教えてくれる。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"790\" height=\"400\" src=\"/wp-content/uploads/2025/07/edbb0a29eb130fde7bd42c3c8a980b9d.png\" alt=\"\" class=\"wp-image-350\" srcset=\"/wp-content/uploads/2025/07/edbb0a29eb130fde7bd42c3c8a980b9d.png 790w, /wp-content/uploads/2025/07/edbb0a29eb130fde7bd42c3c8a980b9d-300x152.png 300w, /wp-content/uploads/2025/07/edbb0a29eb130fde7bd42c3c8a980b9d-768x389.png 768w\" sizes=\"(max-width: 790px) 100vw, 790px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">こまめに確認してくれるところがかなり良かった。この辺の設定はmarkdownで調整できそう。生成AIはできることがどんどん増えているので少し触って、数ヶ月続いているトレンドに乗るのが良さそう！</p>",
+  "publishedAt": "2025-07-02T23:54:55+09:00"
+}

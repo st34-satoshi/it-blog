@@ -1,0 +1,30 @@
+{
+  "slug": "reduce-mac-storage",
+  "type": "post",
+  "title": "Macのストレージを減らす",
+  "date": "2025.05.20",
+  "updated": "2025.05.20",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "docker",
+      "name": "docker"
+    },
+    {
+      "slug": "mac",
+      "name": "mac"
+    },
+    {
+      "slug": "storage",
+      "name": "storage"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">Macでストレージが足りないと警告が出たので使用してないファイルを減らしていく。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc2\" tabindex=\"0\">Finderで見つける</a></li><li><a href=\"#toc3\" tabindex=\"0\">ターミナルで見つける</a></li></ol></li><li><a href=\"#toc4\" tabindex=\"0\">実際に容量が大きかったディレクトリ</a><ol><li><a href=\"#toc5\" tabindex=\"0\">/System/Volumes/Data/Library/Developer/CoreSimulator/</a></li><li><a href=\"#toc6\" tabindex=\"0\">/System/Volumes/Data/Users</a></li></ol></li><li><a href=\"#toc7\" tabindex=\"0\">終わりに</a></li><li><a href=\"#toc8\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">やること</span></h2><p class=\"wp-block-paragraph\">すべてのディレクトリを上から確認して容量が大きい箇所を減らしていく。</p><h3 class=\"wp-block-heading\"><span id=\"toc2\">Finderで見つける</span></h3><p class=\"wp-block-paragraph\">Finderで見つけられるファイルはFinderから削除しり外部のSSDに移したりする。</p><p class=\"wp-block-paragraph\">動画ファイル・写真・動画の加工ファイルは見つけやすい。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">ターミナルで見つける</span></h3><p class=\"wp-block-paragraph\">Finderでは限界がありMacのストレージを見ても計算中となる項目が多い場合は、ターミナルから不要なファイルを探す。</p><pre class=\"wp-block-code\"><code>$sudo du -sh /*</code></pre><p class=\"wp-block-paragraph\">このコマンドでトップから容量の大きいディレクトリを探す。</p><p class=\"wp-block-paragraph\">/Systemの容量が大きければ</p><pre class=\"wp-block-code\"><code>$sudo du -sh /System</code></pre><p class=\"wp-block-paragraph\">でその下の容量が大きいディレクトリを探す。これをファイルまで繰り返す。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">実際に容量が大きかったディレクトリ</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc5\">/System/Volumes/Data/Library/Developer/CoreSimulator/</span></h3><p class=\"wp-block-paragraph\">Xcodeのシミュレーターで使っていた。80GBくらいあった。スマホアプリを開発していると仕方なさそう。不要なデバイスをインストールしなければ、もう少し容量は減らせると思う。</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">/System/Volumes/Data/Users</span></h3><p class=\"wp-block-paragraph\">200G あった。やはりホームディレクトリでたくさん使っている。</p><p class=\"wp-block-paragraph\">その中でもLibrary/Containersが60GB使っていた。Library/Containers/com.docker.dockerがほぼ60GB。Library/Containers/com.docker.docker/Data/vmsが60GB。</p><p class=\"wp-block-paragraph\">dockrで使用しているオブジェクトを削除する。</p><p class=\"wp-block-paragraph\">※volumeにデータを保存している場合は必要なvolumeを削除しない</p><pre class=\"wp-block-code\"><code>$ docker system prune -a\n$ docker system prune --volumes</code></pre><p class=\"wp-block-paragraph\">35GBくらい削除された！がまだ残っている。</p><pre class=\"wp-block-code\"><code>$ sudo du -sh Library/Containers/com.docker.docker/Data/*\n 60G\tLibrary/Containers/com.docker.docker/Data/vms</code></pre><p class=\"wp-block-paragraph\">Docker Desktopの設定からClean / Purge dataを実行する。</p><pre class=\"wp-block-code\"><code>$ sudo du -sh Library/Containers/com.docker.docker/Data/*\n 2.7G\tLibrary/Containers/com.docker.docker/Data/vms</code></pre><p class=\"wp-block-paragraph\">ディスクを開放できた！！</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">終わりに</span></h2><p class=\"wp-block-paragraph\">dockerは定期的にお掃除しよう！</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://qiita.com/zembutsu/items/f577ea8dad6dc64d70b6\">Dockerで未使用オブジェクトを消す「prune」オプションの整理 #Docker – Qiita</a></li></ul><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2025-05-20T16:12:14+09:00"
+}

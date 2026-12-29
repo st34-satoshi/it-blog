@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import {posts,terms} from '../../data/content';
+export function getStaticPaths(){return terms('categories').map(term=>({params:{slug:term.slug},props:{term}}))}
+const {term}=Astro.props;const matches=posts.filter(p=>p.categories.some(c=>c.slug===term.slug));
+---
+<Base title={term.name}><h1>{term.name}</h1><ul class="entries">{matches.map(post=><li><a href={`/${post.slug}/`}>{post.title}</a> <small>{post.date}</small></li>)}</ul></Base>

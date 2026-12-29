@@ -1,0 +1,26 @@
+{
+  "slug": "ipa_udid",
+  "type": "post",
+  "title": ".ipaファイルに含まれる登録デバイスを確認する",
+  "date": "2025.10.03",
+  "updated": "2025.10.03",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ios",
+      "name": "ios"
+    },
+    {
+      "slug": "ipa",
+      "name": "ipa"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">ipaには閲覧可能なデバイスのUDIDが含まれていることがある。その閲覧方法。</p><p class=\"wp-block-paragraph\">.ipaファイルをアプリで開けないときに確認するとよい。「このアプリは、整合性を確認できなかったためインストールできません。」というメッセージが出る。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc2\" tabindex=\"0\">ipaを解凍</a></li><li><a href=\"#toc3\" tabindex=\"0\">プロビジョニングプロファイルを読み取る</a></li><li><a href=\"#toc4\" tabindex=\"0\">デバイス一覧を探す</a></li></ol></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">やること</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc2\">ipaを解凍</span></h3><pre class=\"wp-block-code\"><code>unzip MyApp.ipa</code></pre><p class=\"wp-block-paragraph\">展開すると <code>Payload/MyApp.app/embedded.mobileprovision</code> というファイルが入っている。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">プロビジョニングプロファイルを読み取る</span></h3><p class=\"wp-block-paragraph\"><code>embedded.mobileprovision</code> はXML (plist) 形式なので、以下のようにして人間が読める形にできる。</p><pre class=\"wp-block-code\"><code>security cms -D -i Payload/MyApp.app/embedded.mobileprovision &gt; profile.plist</code></pre><p class=\"wp-block-paragraph\">出力を確認する</p><pre class=\"wp-block-code\"><code>cat profile.plist</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc4\">デバイス一覧を探す</span></h3><p class=\"wp-block-paragraph\"><code>profile.plist</code> の中に以下のようなキーがあります。</p><ul class=\"wp-block-list\"><li><code>ProvisionedDevices</code> : UDIDの一覧</li><li><code>Name</code> / <code>TeamName</code> : チーム名</li><li><code>UUID</code> : プロビジョニングプロファイルID</li><li><code>ExpirationDate</code> : 有効期限</li></ul><pre class=\"wp-block-code\"><code>&lt;key&gt;ProvisionedDevices&lt;/key&gt;\n&lt;array&gt;\n    &lt;string&gt;00008030-001C195E3C10802E&lt;/string&gt;\n    &lt;string&gt;00008020-001D2D223A10802E&lt;/string&gt;\n    ...\n&lt;/array&gt;</code></pre><p class=\"wp-block-paragraph\">この一覧が、インストール可能なデバイスのID（UDID）になる。</p>",
+  "publishedAt": "2025-10-03T20:10:04+09:00"
+}

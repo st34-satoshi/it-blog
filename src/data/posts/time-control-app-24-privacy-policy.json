@@ -1,0 +1,26 @@
+{
+  "slug": "time-control-app-24-privacy-policy",
+  "type": "post",
+  "title": "時間管理アプリ24 プライバシーポリシー",
+  "date": "2025.08.15",
+  "updated": "2025.08.15",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "policy",
+      "name": "policy"
+    },
+    {
+      "slug": "privacy",
+      "name": "privacy"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">最終更新日: 2025年8月15日</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">1. アプリについて</a></li><li><a href=\"#toc2\" tabindex=\"0\">2. 収集する情報</a></li><li><a href=\"#toc3\" tabindex=\"0\">3. 収集した情報の利用目的</a></li><li><a href=\"#toc4\" tabindex=\"0\">4. 第三者提供</a></li><li><a href=\"#toc5\" tabindex=\"0\">5. データの保存と管理</a></li><li><a href=\"#toc6\" tabindex=\"0\">6. ユーザーの権利</a></li><li><a href=\"#toc7\" tabindex=\"0\">7. プライバシーポリシーの変更</a></li><li><a href=\"#toc8\" tabindex=\"0\">8. お問い合わせ</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">1. アプリについて</span></h2><p class=\"wp-block-paragraph\">本アプリは、ユーザーが日々の活動時間を記録・分類し、時間の使い方を可視化することを目的としています。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">2. 収集する情報</span></h2><p class=\"wp-block-paragraph\">本アプリは、以下の情報を収集する場合があります。</p><ul class=\"wp-block-list\"><li>ユーザーの活動記録（カテゴリ、開始時刻、終了時刻、メモ等）</li><li>メールアドレス（アカウント登録またはバックアップ機能利用時）</li></ul><p class=\"wp-block-paragraph\">これらのデータは、Google が提供する Firebase Cloud Storage に保存されます。<br>Firebase Cloud Storage は米国を含む複数の地域にサーバーを持ち、データは暗号化された状態で保管されます</p><p class=\"wp-block-paragraph\">加えて、以下の目的で第三者サービスを利用する場合があります。</p><ul class=\"wp-block-list\"><li>アプリの品質改善や不具合解析のための分析ツール利用（例：Expo / Firebase Analytics）</li><li>クラッシュレポートの送信（例：Sentry / Firebase Crashlytics）</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc3\">3. 収集した情報の利用目的</span></h2><p class=\"wp-block-paragraph\">収集した情報は、以下の目的で利用されます。</p><ul class=\"wp-block-list\"><li>アプリの機能提供および改善</li><li>利用状況の分析によるサービス向上</li><li>不具合発生時の原因調査・修正</li><li>アカウント機能の提供（メールアドレスによる認証）</li><li>ユーザーからのお問い合わせ対応</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc4\">4. 第三者提供</span></h2><p class=\"wp-block-paragraph\">開発者は、法律で定められた場合を除き、ユーザー情報を第三者へ提供しません。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">5. データの保存と管理</span></h2><ul class=\"wp-block-list\"><li>活動記録は原則として端末内およびFirebase Cloud Storageに保存されます。</li><li>メールアドレス等のアカウント情報をサーバーに保存する場合は、適切なセキュリティ対策を講じます。</li><li>ユーザーはアプリ内の機能やサポート窓口を通じて、自身のデータを削除するよう請求できます。</li><li>アプリのアンインストールにより、端末内に保存されたデータは削除されます。</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc6\">6. ユーザーの権利</span></h2><p class=\"wp-block-paragraph\">ユーザーは、登録情報の確認、訂正、削除をいつでも請求できます。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">7. プライバシーポリシーの変更</span></h2><p class=\"wp-block-paragraph\">本ポリシーは、必要に応じて改訂されることがあります。<br>変更後はアプリ内または本ページにて通知します。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">8. お問い合わせ</span></h2><p class=\"wp-block-paragraph\">本ポリシーに関するお問い合わせは、以下までご連絡ください。<br>Email: public.stu345@gmail.com</p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2025-08-15T19:30:41+09:00"
+}

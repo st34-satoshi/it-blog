@@ -1,0 +1,17 @@
+{
+  "slug": "react-native-time-controll-app",
+  "type": "post",
+  "title": "React Nativeで時間管理アプリを作る",
+  "date": "2025.06.28",
+  "updated": "2025.06.29",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [],
+  "image": "/wp-content/uploads/2025/06/05a1c8ce9487f79cb3dc14d3fbfc8d32.png",
+  "body": "<div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">モチベーション</a></li><li><a href=\"#toc2\" tabindex=\"0\">技術</a></li><li><a href=\"#toc3\" tabindex=\"0\">TODO</a></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">モチベーション</span></h2><p class=\"wp-block-paragraph\">お仕事でスマホアプリを作ることがあり、個人でも環境構築からリリースまでやりたくなった。</p><p class=\"wp-block-paragraph\">お金を管理するアプリはZaimを使っていて、時間を管理するアプリがあれば便利だと思い、時間管理アプリを作ることにした。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">技術</span></h2><p class=\"wp-block-paragraph\"><a href=\"https://reactnative.dev/\" data-type=\"link\" data-id=\"https://reactnative.dev/\">React Native</a>で作る。</p><p class=\"wp-block-paragraph\">デプロイや環境構築は<a href=\"https://expo.dev/\" data-type=\"link\" data-id=\"https://expo.dev/\">Expo</a>を使う。</p><p class=\"wp-block-paragraph\">バックエンド・データベースは<a href=\"https://firebase.google.com/?hl=ja\" data-type=\"link\" data-id=\"https://firebase.google.com/?hl=ja\">Firebase</a>を使う。</p><p class=\"wp-block-paragraph\">今回は技術的に難しいことを行うわけではないので、なるべくメジャーなサービスを使うことにする。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">TODO</span></h2><ul class=\"wp-block-list\"><li><s>環境構築</s><ul class=\"wp-block-list\"><li><s>開発環境で何かしらの画面を出す</s></li></ul></li><li><s>画面構成を決める</s><ul class=\"wp-block-list\"><li>記録画面</li><li>分析・データ表示画面</li><li>設定画面: アカウント情報など</li></ul></li><li>最低限の実装<ul class=\"wp-block-list\"><li>画面を作る</li><li>データベースから読み書きできる</li></ul></li><li>デプロイ<ul class=\"wp-block-list\"><li>スクショ・説明文などを用意</li></ul></li><li>テスト<ul class=\"wp-block-list\"><li>formatter</li><li>lint</li><li>テスト</li></ul></li></ul><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">今回はYouTubeでプログラミング配信しながら作ってみる。完成までなるべくすべて配信できるよう頑張りたい。見に来ていただけると嬉しいです！</p><p class=\"wp-block-paragraph\"><a href=\"https://www.youtube.com/@itUniversity24\">IT大学 | ソフトウェアエンジニア さとし – YouTube</a></p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2025-06-28T15:21:40+09:00"
+}

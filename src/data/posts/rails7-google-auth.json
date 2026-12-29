@@ -1,0 +1,34 @@
+{
+  "slug": "rails7-google-auth",
+  "type": "post",
+  "title": "[Rails7] Google Authでログインする",
+  "date": "2024.07.05",
+  "updated": "2024.07.05",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "auth",
+      "name": "auth"
+    },
+    {
+      "slug": "googe",
+      "name": "googe"
+    },
+    {
+      "slug": "login",
+      "name": "login"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">ログイン機能を作るときパスワードの再設定などが大変になるので、Googleのログイン機能を使う。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">ゴール</a></li><li><a href=\"#toc2\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc3\" tabindex=\"0\">Google Cloud Platformの登録</a></li><li><a href=\"#toc4\" tabindex=\"0\">Railsの実装</a><ol><li><a href=\"#toc5\" tabindex=\"0\">ログイン画面の作成</a></li></ol></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">ゴール</span></h2><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"198\" height=\"46\" src=\"/wp-content/uploads/2024/06/Screenshot-2024-06-07-at-12.15.26.png\" alt=\"\" class=\"wp-image-144\"></figure><p class=\"wp-block-paragraph\">こんな感じのボタンを表示してGoogleアカウントでログインできるようにする。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">やること</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">Google Cloud Platformの登録</span></h3><p class=\"wp-block-paragraph\">GCPのコンソールを開いてプロジェクトを選択する。</p><p class=\"wp-block-paragraph\">APIとサービス =&gt; 認証情報 =&gt; 同意画面を設定 =&gt; 外部</p><p class=\"wp-block-paragraph\">認証情報を作成 =&gt; OAuthクライアントID =&gt; ウェブアプリケーションを選択して作成する。</p><p class=\"wp-block-paragraph\">承認済みの JavaScript 生成元は<a href=\"http://localhost:3001\">http://localhost:3001</a>と本番環境のドメイン名(https://example.com)を指定する。※localhostを使う場合はポートなしの<a href=\"http://localhost\">http://localhost</a>も登録する必要がある。</p><p class=\"wp-block-paragraph\">承認済みのリダイレクト URIはコールバック用のURIを設定する。例) <a href=\"http://localhost:3001/google_login_api/callback\">http://localhost:3001/google_login_api/callback</a>, <a href=\"https://chess-database.stu345.com/google_login_api/callback\">https://example.com/google_login_api/callback</a></p><p class=\"wp-block-paragraph\">client_idとclient_secretを保存する。jsonでダウンロードしておくと良い。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">Railsの実装</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://github.com/googleapis/google-auth-library-ruby\" data-type=\"link\" data-id=\"https://github.com/googleapis/google-auth-library-ruby\">googleauth</a>をgem installする。</p><h4 class=\"wp-block-heading\"><span id=\"toc5\">ログイン画面の作成</span></h4><p class=\"wp-block-paragraph\">公式サイトで説明されている通りコードをコピペしてclient_idとendpointを設定する。</p><pre class=\"wp-block-code\"><code>&lt;html&gt;\n  &lt;body&gt;\n    &lt;script src=\"https://accounts.google.com/gsi/client\" async&gt;&lt;/script&gt;\n    &lt;div id=\"g_id_onload\"\n        data-client_id=\"YOUR_GOOGLE_CLIENT_ID\"\n        data-login_uri=\"https://your.domain/your_login_endpoint\"\n        data-auto_prompt=\"false\"&gt;\n    &lt;/div&gt;\n    &lt;div class=\"g_id_signin\"\n        data-type=\"standard\"\n        data-size=\"large\"\n        data-theme=\"outline\"\n        data-text=\"sign_in_with\"\n        data-shape=\"rectangular\"\n        data-logo_alignment=\"left\"&gt;\n    &lt;/div&gt;\n  &lt;body&gt;\n&lt;/html&gt;</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc6\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://developers.google.com/identity/gsi/web/guides/overview?hl=ja\">概要 &nbsp;|&nbsp; Authentication &nbsp;|&nbsp; Google for Developers</a></li><li><a href=\"https://qiita.com/00000000/items/0c7dd9b523e960dae2a9\">Rails　Googleログインを実装する　[SNS認証]　 #Device – Qiita</a></li><li><a href=\"https://zenn.dev/yoiyoicho/articles/c44a80e4bb4515\">【Rails7】Googleログインを公式ドキュメントに沿って実装する</a></li><li><a href=\"https://developers.google.com/identity/gsi/web/guides/display-button?hl=ja\">[Google でログイン] ボタンを表示する &nbsp;|&nbsp; Authentication &nbsp;|&nbsp; Google for Developers</a></li><li><a href=\"https://kure.hatenablog.jp/entry/2023/02/24/000450\">Google OAuth認証でポップアップが出ても何も表示されない – memo.log</a></li></ul>",
+  "publishedAt": "2024-07-05T09:49:38+09:00"
+}

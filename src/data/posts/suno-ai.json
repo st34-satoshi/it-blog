@@ -1,0 +1,30 @@
+{
+  "slug": "suno-ai",
+  "type": "post",
+  "title": "Suno AIで音楽を作る！",
+  "date": "2024.07.31",
+  "updated": "2024.07.31",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ai",
+      "name": "ai"
+    },
+    {
+      "slug": "generative",
+      "name": "generative"
+    },
+    {
+      "slug": "suno",
+      "name": "suno"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">Suno AIを触ってみたらとても簡単に音楽を作れたのでそのやり方を解説する。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Suno AIとは</a></li><li><a href=\"#toc2\" tabindex=\"0\">完成した音楽</a></li><li><a href=\"#toc3\" tabindex=\"0\">使い方</a></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Suno AIとは</span></h2><p class=\"wp-block-paragraph\">Suno AIは生成AIでテキストから音楽を生成するWebサービス。音楽のイメージを入力することで音楽を作ってくれる。また、歌詞を入力することで音楽に加えて歌詞を歌ってくれる。日本語にも対応している。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">完成した音楽</span></h2><figure class=\"wp-block-video\"><video controls playsinline preload=\"metadata\" width=\"512\" height=\"768\" data-video-parts=\"/media/video/suno\" data-video-part-count=\"4\"></video><figcaption aria-live=\"polite\">動画を読み込んでいます。</figcaption></figure><h2 class=\"wp-block-heading\"><span id=\"toc3\">使い方</span></h2><p class=\"wp-block-paragraph\"><a href=\"https://suno.com/\">Suno</a>にアクセスしてアカウント登録を行う。Googleのアカウントを使うのがおすすめ。</p><p class=\"wp-block-paragraph\">左側のメニューからCreateを選択する。</p><figure class=\"wp-block-image size-full is-resized\"><img fetchpriority=\"high\" decoding=\"async\" width=\"560\" height=\"454\" src=\"/wp-content/uploads/2024/07/ss-suno-create.png\" alt=\"\" class=\"wp-image-199\" style=\"width:553px;height:auto\" srcset=\"/wp-content/uploads/2024/07/ss-suno-create.png 560w, /wp-content/uploads/2024/07/ss-suno-create-300x243.png 300w\" sizes=\"(max-width: 560px) 100vw, 560px\"></figure><p class=\"wp-block-paragraph\">音楽の説明を書いてCreateをクリック。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"388\" height=\"313\" src=\"/wp-content/uploads/2024/07/ss-suno-description.png\" alt=\"\" class=\"wp-image-200\" srcset=\"/wp-content/uploads/2024/07/ss-suno-description.png 388w, /wp-content/uploads/2024/07/ss-suno-description-300x242.png 300w\" sizes=\"(max-width: 388px) 100vw, 388px\"></figure><p class=\"wp-block-paragraph\">数秒まつと音楽が作成される。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"531\" src=\"/wp-content/uploads/2024/07/ss-suno-created-1024x531.png\" alt=\"\" class=\"wp-image-201\" srcset=\"/wp-content/uploads/2024/07/ss-suno-created-1024x531.png 1024w, /wp-content/uploads/2024/07/ss-suno-created-300x156.png 300w, /wp-content/uploads/2024/07/ss-suno-created-768x398.png 768w, /wp-content/uploads/2024/07/ss-suno-created.png 1213w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">歌詞を自動で作成してくれる。歌詞を自分で入力したいときはExtendをクリックする。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"882\" height=\"154\" src=\"/wp-content/uploads/2024/07/ss-suno-extend.png\" alt=\"\" class=\"wp-image-202\" srcset=\"/wp-content/uploads/2024/07/ss-suno-extend.png 882w, /wp-content/uploads/2024/07/ss-suno-extend-300x52.png 300w, /wp-content/uploads/2024/07/ss-suno-extend-768x134.png 768w\" sizes=\"(max-width: 882px) 100vw, 882px\"></figure><p class=\"wp-block-paragraph\">Lyricsに歌詞を入力する。Generate Lyricsを押すと自動で歌詞を生成してくれる。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"376\" height=\"364\" src=\"/wp-content/uploads/2024/07/ss-suno-lyrics.png\" alt=\"\" class=\"wp-image-203\" srcset=\"/wp-content/uploads/2024/07/ss-suno-lyrics.png 376w, /wp-content/uploads/2024/07/ss-suno-lyrics-300x290.png 300w\" sizes=\"(max-width: 376px) 100vw, 376px\"></figure><p class=\"wp-block-paragraph\">歌詞の入力が終わったら左下にあるをクリックすることで音楽が作成される。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"406\" height=\"323\" src=\"/wp-content/uploads/2024/07/ss-suno-extend-lyrics.png\" alt=\"\" class=\"wp-image-204\" srcset=\"/wp-content/uploads/2024/07/ss-suno-extend-lyrics.png 406w, /wp-content/uploads/2024/07/ss-suno-extend-lyrics-300x239.png 300w\" sizes=\"(max-width: 406px) 100vw, 406px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">何も考えずにボタンをぽちぽちするだけで良さげな音楽を作ることができた！とてもすごい！生成AIを使ったサービスはたくさんあるのでいろいろ使っていきたい。</p><p class=\"wp-block-paragraph\">もし、歌詞を作るのが大変だったらChatGPTにお願いすると良い感じに作ってくれる。</p><p class=\"wp-block-paragraph\">改めて生成AIすごいな！</p>",
+  "publishedAt": "2024-07-31T18:44:27+09:00"
+}

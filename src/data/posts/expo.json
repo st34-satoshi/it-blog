@@ -1,0 +1,46 @@
+{
+  "slug": "expo",
+  "type": "post",
+  "title": "初めてのExpo開発！アプリ開発って簡単で楽しい",
+  "date": "2025.08.14",
+  "updated": "2025.09.09",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "apple",
+      "name": "apple"
+    },
+    {
+      "slug": "expo",
+      "name": "expo"
+    },
+    {
+      "slug": "ios",
+      "name": "ios"
+    },
+    {
+      "slug": "native",
+      "name": "native"
+    },
+    {
+      "slug": "programming",
+      "name": "programming"
+    },
+    {
+      "slug": "react",
+      "name": "react"
+    },
+    {
+      "slug": "smartphone",
+      "name": "smartphone"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">お仕事でもスマホアプリを開発しており、個人開発でも作ってみようと思いました！4,5年前に学生だった頃からSwiftとUnityではアプリを開発していましたが、一般に公開するほどではなかったためAppleのデベロッパーアカウントは止めていました。久しぶりの課金です！</p><p class=\"wp-block-paragraph\">今回の開発は全て<a href=\"https://www.youtube.com/@itUniversity24/streams\" data-type=\"link\" data-id=\"https://www.youtube.com/@itUniversity24/streams\">YouTubeで配信している</a>のでよかったら見てみてください！</p><p class=\"wp-block-paragraph\">作った<a rel=\"noopener\" href=\"https://apps.apple.com/jp/app/%E6%99%82%E9%96%93%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA24/id6751039070\" data-type=\"link\" data-id=\"https://apps.apple.com/jp/app/%E6%99%82%E9%96%93%E7%AE%A1%E7%90%86%E3%82%A2%E3%83%97%E3%83%AA24/id6751039070\" target=\"_blank\">時間管理アプリ24はこちら</a></p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Expoを選んだ理由</a></li><li><a href=\"#toc2\" tabindex=\"0\">Expoを使ってみて</a><ol><li><a href=\"#toc3\" tabindex=\"0\">Expo Goでの即時デバッグ体験が最高 のはずが…</a></li><li><a href=\"#toc4\" tabindex=\"0\">認証機能を入れたくなった時の壁</a></li><li><a href=\"#toc5\" tabindex=\"0\">Expoのビルドとデプロイは超シンプル</a></li><li><a href=\"#toc6\" tabindex=\"0\">iOSビルドにはApple Developer登録が必要</a></li></ol></li><li><a href=\"#toc7\" tabindex=\"0\">Appleの審査</a></li><li><a href=\"#toc8\" tabindex=\"0\">感想</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Expoを選んだ理由</span></h2><p class=\"wp-block-paragraph\">React Nativeは以前から気になっていて、コマンドでデプロイできるらしいExpoを使ってみることにしました。お仕事で実際に使っていたのも理由の一つです。</p><blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\"><p class=\"wp-block-paragraph\"><strong>「ネイティブコードを書かなくても動く！」</strong></p></blockquote><p class=\"wp-block-paragraph\">というキャッチコピーにも惹かれました。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">Expoを使ってみて</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">Expo Goでの即時デバッグ体験が最高 のはずが…</span></h3><p class=\"wp-block-paragraph\">まず感動したのが <strong>Expo Go</strong> アプリ。QRコードを読み取るだけで、手元のスマホにすぐアプリが表示されます。コードを変更すると即座に反映されるので、開発効率が抜群です。同じwifiに繋いでいればどの実機でもデバッグできます！</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">認証機能を入れたくなった時の壁</span></h3><p class=\"wp-block-paragraph\">開発を進めていく中で、「Google認証を入れてみよう」と思い、FirebaseのAuthenticationを使って実装を試みました。</p><p class=\"wp-block-paragraph\">しかし、ここで問題が発生。</p><blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\"><p class=\"wp-block-paragraph\"><strong>Google認証にはネイティブコードが必要</strong><br>→ <strong>Expo Goでは動作しない</strong></p></blockquote><p class=\"wp-block-paragraph\">Expo Goは非常に便利ですが、ネイティブモジュールを必要とする機能はサポートされていません。つまり、<strong>ビルドして実機で検証する必要がある</strong>のです。</p><p class=\"wp-block-paragraph\">この段階で、便利だったExpo Goの「即時デバッグ体験」は使えなくなりました。これは少し残念でした。</p><p class=\"wp-block-paragraph\">スマホから歩数を取得するなどのネイティブコードが必要になる部分でExpo Goが使えなくなるのは知っていたのですが、まさかの認証機能の段階でネイティブコードが必要になるとは思っていませんでした。</p><h3 class=\"wp-block-heading\"><span id=\"toc5\">Expoのビルドとデプロイは超シンプル</span></h3><p class=\"wp-block-paragraph\">とはいえ、Expoの真価はここからです。ビルドやデプロイがすべて <strong>CLIコマンドで完結</strong>します。</p><pre class=\"wp-block-preformatted\"><code><code>eas build --platform ios</code><br></code>eas submit --platform ios</pre><p class=\"wp-block-paragraph\">などのコマンドを打つだけで、iOS用やAndroid用のアプリをビルドできます。ビルドしたアプリは、TestFlightで確認することができ、サブミットして審査に通るとApple Storeに公開されます。とても簡単です。</p><p class=\"wp-block-paragraph\">Expoの無料プランだと<code>ビルド</code>実行時に時間がかかることもあります。</p><pre class=\"wp-block-code\"><code>starting in about 30 minutes...</code></pre><p class=\"wp-block-paragraph\">30分くらいかかることもあるのでビルドは気長に待つ必要があります。</p><pre class=\"wp-block-code\"><code>eas update</code></pre><p class=\"wp-block-paragraph\">コマンドでJavaScriptの変更をすぐに反映できます。おそらく1,2分もかからないです。</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">iOSビルドにはApple Developer登録が必要</span></h3><p class=\"wp-block-paragraph\">iOSアプリを実際にビルドするには、<strong>Apple Developer Programへの登録が必須</strong>です。年額 <strong>12,000円（99ドル）</strong> ほどかかるので、少しハードルがあります。</p><p class=\"wp-block-paragraph\">個人事業主になるとこのくらいの金額は払った方が良いとすぐに判断できるようになりました。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">Appleの審査</span></h2><p class=\"wp-block-paragraph\">アプリを公開するにはAppleの審査が必要です。スクリーンショットを撮って説明文を追加しプライバシーポリシーをどこかに書く必要があります。</p><p class=\"wp-block-paragraph\">大変な印象がありましたが、Canvaを使ってスクショを作り、AIを使って文章を書くとすぐに終わりました。審査も20時間くらいで終わり夜中にアプリが公開されていました。</p><p class=\"wp-block-paragraph\">2回目以降の審査は初回より早く、4,5時間で公開されました。これは日によって変わりそうです。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">感想</span></h2><p class=\"wp-block-paragraph\">Expoを使ってみて、パソコンのシミュレーターでデバッグする分にはとても使いやすいです。ネイティブコードを変更した時のビルドは10分くらいかかりますが、それ以外はサクサク開発できます。</p><p class=\"wp-block-paragraph\">本番環境へのデプロイもコマンドでできて簡単なのでReact Nativeでスマホアプリを作る場合はExpoはかなり良いと思います！</p><p class=\"wp-block-paragraph\">AIが優秀で上手く使うと数日でアプリができると思います！</p>",
+  "publishedAt": "2025-08-14T14:02:12+09:00"
+}

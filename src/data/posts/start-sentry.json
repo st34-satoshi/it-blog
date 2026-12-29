@@ -1,0 +1,34 @@
+{
+  "slug": "start-sentry",
+  "type": "post",
+  "title": "SentryでRailsのエラーをモニタリングする",
+  "date": "2024.04.06",
+  "updated": "2024.04.19",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "error",
+      "name": "error"
+    },
+    {
+      "slug": "javascript",
+      "name": "javascript"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    },
+    {
+      "slug": "sentry",
+      "name": "sentry"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/04/sentry.png",
+  "body": "<p class=\"wp-block-paragraph\">個人開発のRailsのプロジェクトが増えてエラーに気付けないことがありそうなのでSenrtyを使ってみる。今回は無料で使える範囲で使用する。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Sentryに登録</a><ol><li><a href=\"#toc2\" tabindex=\"0\">プロジェクトの作成</a></li></ol></li><li><a href=\"#toc3\" tabindex=\"0\">Railsの設定</a><ol><li><a href=\"#toc4\" tabindex=\"0\">heathページを作成</a></li></ol></li><li><a href=\"#toc5\" tabindex=\"0\">Javascriptのエラー検知</a><ol><li><a href=\"#toc6\" tabindex=\"0\">Sentryでプロジェクトを作成する</a></li><li><a href=\"#toc7\" tabindex=\"0\">Railsのjavascriptの設定</a></li></ol></li><li><a href=\"#toc8\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Sentryに登録</span></h2><p class=\"wp-block-paragraph\">まずは<a href=\"https://sentry.io/welcome/\" data-type=\"link\" data-id=\"https://sentry.io/welcome/\">Sentry</a>にアクセスしてアカウントの登録を行う。</p><h3 class=\"wp-block-heading\"><span id=\"toc2\">プロジェクトの作成</span></h3><p class=\"wp-block-paragraph\">Railsを選択する。</p><figure class=\"wp-block-image size-large\"><img fetchpriority=\"high\" decoding=\"async\" width=\"1024\" height=\"710\" src=\"/wp-content/uploads/2024/04/content-sentry-new-1024x710.png\" alt=\"\" class=\"wp-image-126\" srcset=\"/wp-content/uploads/2024/04/content-sentry-new-1024x710.png 1024w, /wp-content/uploads/2024/04/content-sentry-new-300x208.png 300w, /wp-content/uploads/2024/04/content-sentry-new-768x532.png 768w, /wp-content/uploads/2024/04/content-sentry-new.png 1030w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc3\">Railsの設定</span></h2><p class=\"wp-block-paragraph\">公式ページのConfigure Rails SDKを参考に必要なGemを入れる。Gemfileに以下を追加してbundle install.</p><pre class=\"wp-block-code\"><code>gem \"stackprof\"\ngem \"sentry-ruby\"\ngem \"sentry-rails\"\n</code></pre><p class=\"wp-block-paragraph\">config/initializers/sentry.rbファイルを作成する。dsnはcredentialに書いた。コードをオープンにしたり他の人が見る場合はdsnを直に書くのは微妙かもしれない。</p><pre class=\"wp-block-code\"><code>Sentry.init do |config|\n  config.dsn = Rails.application.credentials.sentry_dsn\n  config.breadcrumbs_logger = [:active_support_logger, :http_logger]\n\n  # Set traces_sample_rate to 1.0 to capture 100%\n  # of transactions for performance monitoring.\n  # We recommend adjusting this value in production.\n  config.traces_sample_rate = 1.0\n  # or\n  config.traces_sampler = lambda do |context|\n    true\n  end\n  # Set profiles_sample_rate to profile 100%\n  # of sampled transactions.\n  # We recommend adjusting this value in production.\n  config.profiles_sample_rate = 1.0\nend</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc4\">heathページを作成</span></h3><p class=\"wp-block-paragraph\">意図的にエラーが発生するページを作成する。</p><pre class=\"wp-block-code\"><code>raise StandardError.new('test error')\n</code></pre><p class=\"wp-block-paragraph\">エラーを発生させるとSentryにエラーが送られ、メールが届く。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">Javascriptのエラー検知</span></h2><p class=\"wp-block-paragraph\">RailsのエラーができたのでJavascriptのエラーも検知する。フロントの開発が多いとjsが原因で動かないが開発者は気づかないみたいなことが発生するのでjsのエラー検知もかなり大事。</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">Sentryでプロジェクトを作成する</span></h3><p class=\"wp-block-paragraph\">左のメニューからProjects-&gt;Create Projectを選択する。</p><p class=\"wp-block-paragraph\">BROWSER JAVASCRIPTを選択してプロジェクトを作成する。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"701\" src=\"/wp-content/uploads/2024/04/content-sentry-js-1024x701.png\" alt=\"\" class=\"wp-image-129\" srcset=\"/wp-content/uploads/2024/04/content-sentry-js-1024x701.png 1024w, /wp-content/uploads/2024/04/content-sentry-js-300x205.png 300w, /wp-content/uploads/2024/04/content-sentry-js-768x526.png 768w, /wp-content/uploads/2024/04/content-sentry-js.png 1149w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">frameworkを使うか選択できるが、今回は選択しない。VueやReactを使っていたら選択した方が良い(と思う)。</p><h3 class=\"wp-block-heading\"><span id=\"toc7\">Railsのjavascriptの設定</span></h3><p class=\"wp-block-paragraph\">healthページを作成し、ボタンを押したらJSのエラーを発生させる。</p><p class=\"wp-block-paragraph\">erbファイルにscriptタグを追加。idはユーザーにバレるけど気にしなくて良いか…</p><pre class=\"wp-block-code\"><code>&lt;script\n  src=\"https://js.sentry-cdn.com/649179e.min.js\"\n  crossorigin=\"anonymous\"\n&gt;&lt;/script&gt;</code></pre><p class=\"wp-block-paragraph\">ページにアクセスするとSentryにイベントが送られ、エラーが発生するとメールが来る。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">終わりに</span></h2><p class=\"wp-block-paragraph\">とても簡単に設定できた。Sentryすごい！</p>",
+  "publishedAt": "2024-04-06T17:39:40+09:00"
+}

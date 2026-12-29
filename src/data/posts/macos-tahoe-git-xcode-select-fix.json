@@ -1,0 +1,38 @@
+{
+  "slug": "macos-tahoe-git-xcode-select-fix",
+  "type": "post",
+  "title": "macOS Tahoe 26.6.2にアップデートしたらGitが使えなくなったときの対処法",
+  "date": "2026.09.11",
+  "updated": "2026.09.11",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "git",
+      "name": "git"
+    },
+    {
+      "slug": "mac",
+      "name": "mac"
+    },
+    {
+      "slug": "tahoe",
+      "name": "tahoe"
+    },
+    {
+      "slug": "xcode",
+      "name": "xcode"
+    },
+    {
+      "slug": "xcode-select",
+      "name": "xcode-select"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">macOSを<strong>Tahoe 26.6.2</strong>にアップデートしたところ、ターミナルからGitが使えなくなりました。</p><p class=\"wp-block-paragraph\">最終的には、<code>xcode-select</code> が参照するDeveloper DirectoryをCommand Line Toolsに切り替えることで解決しました。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">発生した問題</a></li><li><a href=\"#toc2\" tabindex=\"0\">原因</a></li><li><a href=\"#toc3\" tabindex=\"0\">解決方法</a></li><li><a href=\"#toc4\" tabindex=\"0\">今回やったこと</a></li><li><a href=\"#toc5\" tabindex=\"0\">まとめ</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">発生した問題</span></h2><p class=\"wp-block-paragraph\">macOSをTahoe 26.6.2へアップデートしたあと、Gitコマンドを実行するとCommand Line Toolsのインストールを求められました。</p><p class=\"wp-block-paragraph\">そのため案内に従ってインストールしたのですが、その後もGitを実行できませんでした。</p><p class=\"wp-block-paragraph\">例えば、</p><pre class=\"wp-block-code\"><code>git status</code></pre><p class=\"wp-block-paragraph\">を実行すると、以下のようなエラーが発生しました。</p><pre class=\"wp-block-code\"><code>Error loading required libraries. If there is an ongoing installation please wait for it to complete. Otherwise reinstall. (dlopen(@rpath/libxcodebuildLoader.dylib, 0x0001): Symbol not found: _XPCTypeBool\n  Referenced from: /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice\n  Expected in: /Library/Apple/System/Library/PrivateFrameworks/Mercury.framework/Versions/A/Mercury)\n\nAbort trap: 6\n/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild ...\n\ngit: error: sh -c '/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild ... -find git ...' failed\n\nxcode-select: Failed to locate 'git', requesting installation of command line developer tools.</code></pre><p class=\"wp-block-paragraph\">Command Line Toolsをインストールしたはずなのに、Gitが見つからないという状態です。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">原因</span></h2><p class=\"wp-block-paragraph\">エラーメッセージを見ると、Gitを実行するときに以下のXcodeを参照していました。</p><pre class=\"wp-block-code\"><code>/Applications/Xcode.app/Contents/Developer</code></pre><p class=\"wp-block-paragraph\">そして、この配下にある<code>xcodebuild</code>を実行したところで、</p><pre class=\"wp-block-code\"><code>Symbol not found: _XPCTypeBool</code></pre><p class=\"wp-block-paragraph\">というエラーが発生していました。</p><p class=\"wp-block-paragraph\">つまり、Git自体がインストールされていないというよりも、<strong><code>xcode-select</code>がXcode側のDeveloper Directoryを参照しており、そのXcode関連の処理がmacOSアップデート後に正常に動作していない</strong>ことが問題でした。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">解決方法</span></h2><p class=\"wp-block-paragraph\"><code>xcode-select</code>の参照先を、XcodeではなくCommand Line Toolsに変更しました。</p><pre class=\"wp-block-code\"><code>sudo xcode-select --switch /Library/Developer/CommandLineTools</code></pre><p class=\"wp-block-paragraph\">これだけでGitが再び使えるようになりました。</p><p class=\"wp-block-paragraph\">確認する場合は、</p><pre class=\"wp-block-code\"><code>xcode-select -p</code></pre><p class=\"wp-block-paragraph\">を実行します。</p><p class=\"wp-block-paragraph\">以下のようになっていれば、Command Line Toolsを参照しています。</p><pre class=\"wp-block-code\"><code>/Library/Developer/CommandLineTools</code></pre><p class=\"wp-block-paragraph\">さらに、</p><pre class=\"wp-block-code\"><code>git --version\ngit status</code></pre><p class=\"wp-block-paragraph\">を実行して、正常に動作することを確認しました。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">今回やったこと</span></h2><p class=\"wp-block-paragraph\">今回の流れをまとめると、</p><ol class=\"wp-block-list\"><li>macOSをTahoe 26.6.2にアップデート</li><li><code>git</code>を実行するとソフトウェアのインストールを要求された</li><li>Command Line Toolsをインストール</li><li>インストール後も<code>git status</code>などが失敗</li><li>エラーを見ると<code>/Applications/Xcode.app/Contents/Developer</code>配下の<code>xcodebuild</code>が呼ばれていた</li><li><code>xcode-select</code>の参照先をCommand Line Toolsへ変更</li><li>Gitが正常に動作するようになった</li></ol><p class=\"wp-block-paragraph\">という流れでした。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">まとめ</span></h2><p class=\"wp-block-paragraph\">macOS Tahoe 26.6.2へのアップデート後、Command Line ToolsをインストールしてもGitが使えず、</p><pre class=\"wp-block-code\"><code>Symbol not found: _XPCTypeBool</code></pre><p class=\"wp-block-paragraph\">や</p><pre class=\"wp-block-code\"><code>xcode-select: Failed to locate 'git'</code></pre><p class=\"wp-block-paragraph\">といったエラーが出る場合は、<code>xcode-select</code>の参照先を確認するとよさそうです。</p><p class=\"wp-block-paragraph\">今回の環境では、</p><pre class=\"wp-block-code\"><code>sudo xcode-select --switch /Library/Developer/CommandLineTools</code></pre><p class=\"wp-block-paragraph\">でCommand Line Toolsを直接参照するように変更することで解決しました。</p><p class=\"wp-block-paragraph\">なお、これはXcode自体の問題を修復する操作ではありません。Xcodeを使う場合は、macOSとの互換性を確認したうえでXcode側のアップデートや再インストールも別途必要になる可能性があります。</p>",
+  "publishedAt": "2026-09-11T12:15:17+09:00"
+}

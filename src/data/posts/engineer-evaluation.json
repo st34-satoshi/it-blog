@@ -1,0 +1,26 @@
+{
+  "slug": "engineer-evaluation",
+  "type": "post",
+  "title": "ソフトウェアエンジニアの評価",
+  "date": "2026.02.18",
+  "updated": "2026.03.11",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "enginner",
+      "name": "enginner"
+    },
+    {
+      "slug": "evaluation",
+      "name": "evaluation"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image.png",
+  "body": "<p class=\"wp-block-paragraph\">AIがプログラミングをできるようになり、ソフトウェアエンジニアの評価も大きく変わった。普段働きながら気をつけたいことや気づきをまとめていく。</p><p class=\"wp-block-paragraph\">ソフトウェアエンジニアの同僚目線と、マネージャー目線での評価を書く。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">同僚目線で評価されるソフトウェアエンジニア</a></li><li><a href=\"#toc2\" tabindex=\"0\">マネージャー目線で評価されるソフトウェアエンジニア</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">同僚目線で評価されるソフトウェアエンジニア</span></h2><ul class=\"wp-block-list\"><li>開発が早い</li><li>コメントが攻撃的ではない</li><li>話をしてモチベが上がる</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc2\">マネージャー目線で評価されるソフトウェアエンジニア</span></h2><ul class=\"wp-block-list\"><li>信用・信頼できる</li><li>作業の透明性: サボっているか不審に思うような関係は悪い<ul class=\"wp-block-list\"><li>問題がなくても作業の進捗がわかるようにする</li></ul></li><li>コミュニケーションがわかりやすい<ul class=\"wp-block-list\"><li>一次レスポンスが早い</li><li>コメントに間違いや訂正が少ない</li></ul></li><li>問題が発生したときに<ul class=\"wp-block-list\"><li>すぐに報告する</li><li>状況を整理し解決策を提案する</li></ul></li><li>ボールを持ち続けない<ul class=\"wp-block-list\"><li>チャットやタスクを依頼したら、何かしら返信をする</li><li>自分のタスクを持ち続けて状況を報告しないのは良くない</li></ul></li></ul><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2026-02-18T14:48:05+09:00"
+}

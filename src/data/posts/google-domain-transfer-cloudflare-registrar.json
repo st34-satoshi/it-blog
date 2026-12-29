@@ -1,0 +1,38 @@
+{
+  "slug": "google-domain-transfer-cloudflare-registrar",
+  "type": "post",
+  "title": "ドメイン移管: Google DomainsからCloudflare Registrarへ",
+  "date": "2024.02.18",
+  "updated": "2024.02.19",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "cloudflare",
+      "name": "cloudflare"
+    },
+    {
+      "slug": "dns",
+      "name": "dns"
+    },
+    {
+      "slug": "domains",
+      "name": "domains"
+    },
+    {
+      "slug": "google",
+      "name": "google"
+    },
+    {
+      "slug": "mail",
+      "name": "mail"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image.png",
+  "body": "<p class=\"wp-block-paragraph\">2023年9月7日にGoogle DomainsがSquarespaceに買収されてしまった。重い腰を上げてCloudflare Registrarに移管する。</p><p class=\"wp-block-paragraph\">Google Domainsは安くて使いやすくて好きなサービスだったので買収されたのはとても残念だが仕方ない。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">ドメインサービス選定</a></li><li><a href=\"#toc2\" tabindex=\"0\">変更したいこと</a></li><li><a href=\"#toc3\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc4\" tabindex=\"0\">whoisで現状確認</a></li><li><a href=\"#toc5\" tabindex=\"0\">Cloudflareのアカウント作成</a></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">DNSの移行</a><ol><ol><li><a href=\"#toc7\" tabindex=\"0\">注意</a></li></ol><li><a href=\"#toc8\" tabindex=\"0\">ドメインの移管</a></li></ol></li><li><a href=\"#toc9\" tabindex=\"0\">メールの転送設定</a><ol><li><a href=\"#toc10\" tabindex=\"0\">gmailから送信ができることを確認する</a></li></ol></li><li><a href=\"#toc11\" tabindex=\"0\">終わりに</a></li><li><a href=\"#toc12\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">ドメインサービス選定</span></h2><p class=\"wp-block-paragraph\">Google Domainsに変わるサービスとしてはAmazon Route 53やさくらインターネットなど多くのサービスがある。今回は次の4つのことを考えてCloudflare Registrarを選んだ。長期的に使えそう・人気がある(ググって記事が見つかる)・海外サービス・安い。</p><p class=\"wp-block-paragraph\">海外サービスを使うことを当たり前にしたいのであえて今回は海外サービスにした。日本に住んでいることなどを考慮せず対等に比較して日本のサービスが良ければ日本のサービスを使うが、日本に住んでいるという理由だけで日本のサービスを使うのは長期的によくない気がしている。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">変更したいこと</span></h2><ul class=\"wp-block-list\"><li>DNS設定</li><li>ドメイン管理</li><li>メール管理</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc3\">やること</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc4\">whoisで現状確認</span></h3><p class=\"wp-block-paragraph\">すでにRegistrarはSquarespaceになっていた。</p><pre class=\"wp-block-code\"><code>$whois example.com\n...\nRegistrar: Squarespace Domains II LLC\nName Server: NS-CLOUD-B4.GOOGLEDOMAINS.COM\n...</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc5\">Cloudflareのアカウント作成</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://dash.cloudflare.com/sign-up\" data-type=\"link\" data-id=\"https://dash.cloudflare.com/sign-up\">アカウント作成ページ</a>からアカウントを作成する。メールが来るので認証する。</p><h2 class=\"wp-block-heading\"><span id=\"toc6\">DNSの移行</span></h2><p class=\"wp-block-paragraph\">CloudflareとGoogle Domainsの設定を行う。cloudflareは無料プランを選択した。</p><p class=\"wp-block-paragraph\">Cloudflareでサイトを追加してDNSレコードを追加する。DNSレコードが全て反映されない時はGoogle DomainsからBIND形式でエクスポートしてCoudflareでインポートする。</p><p class=\"wp-block-paragraph\">Google DomainsでCustom name serversを設定する。これらの設定に切り替えるをクリックする。</p><p class=\"wp-block-paragraph\">Googleの設定をしたらすぐにcloudflareからメールが届いた。whoisで確認するとName Server:がcloudflareに変わっている！</p><h4 class=\"wp-block-heading has-luminous-vivid-amber-color has-text-color has-link-color wp-elements-1\"><span id=\"toc7\">注意</span></h4><p class=\"wp-block-paragraph\">サイトとcloudflareのProxy statusで二重にsslの設定をしているとおかしくなる。cloudflareのProxy statusはオフにすれば直る。</p><h3 class=\"wp-block-heading\"><span id=\"toc8\">ドメインの移管</span></h3><p class=\"wp-block-paragraph\">google domainsで移管を許可する。登録の設定からドメインの登録のドメインロックをオフにする。許可ができるまで数時間待つ場合もあるみたい。今回は2時間くらい待ったら先に進めた。</p><p class=\"wp-block-paragraph\">Cloudflareで支払い方法を設定する。</p><p class=\"wp-block-paragraph\">確認コードを入力して届いたメールから承認をすると移管が完了する。メールが届くのは数分待つこともある。</p><p class=\"wp-block-paragraph\">whoisコマンドで確認するとRegistrarがCloudflareになっている。</p><pre class=\"wp-block-code\"><code>$ whois example.com\nRegistrar: Cloudflare, Inc.</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc9\">メールの転送設定</span></h2><p class=\"wp-block-paragraph\">カスタムドメインのメールアドレスをgmailで受信で可能にする。</p><p class=\"wp-block-paragraph\">Email Routingからカスタムアドレスを追加する。googleの設定がある場合はcloudflareの管理画面から削除する。</p><p class=\"wp-block-paragraph\">Google Domainsからはドメインが消える。</p><h3 class=\"wp-block-heading\"><span id=\"toc10\">gmailから送信ができることを確認する</span></h3><p class=\"wp-block-paragraph\">Google Domainsで送信ができていればCloudflareに移管した後でもそのまま送信することができた。</p><h2 class=\"wp-block-heading\"><span id=\"toc11\">終わりに</span></h2><p class=\"wp-block-paragraph\">ドメインの移管は初めてて心配だったが調べながら実行していけばそこまで難しくはない。</p><p class=\"wp-block-paragraph\">時間がかかるかもしれない箇所もあるので半日くらいは余裕を持っていた方が良さそう。</p><h2 class=\"wp-block-heading\"><span id=\"toc12\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://qiita.com/napspans/items/3e4030ea54948295c53e\">GoogleドメインからCloudFlareに移管する。 #Web – Qiita</a></li><li><a href=\"https://efcl.info/2023/09/30/google-domains-to-cloudflare-registrar/\">Google DomainsからCloudflare registrarにドメインとメールを移管した | Web Scratch</a></li><li><a href=\"https://developers.cloudflare.com/registrar/get-started/transfer-domain-to-cloudflare/\">Transfer your domain to Cloudflare · Cloudflare Registrar docs</a></li><li><a href=\"https://www.serversus.work/topics/qkf8sh2jusl8u6sjm5v5/\">Cloudflareの「Email Routing」とGmailで独自ドメインメールを完全無料で運用する方法 | SERVERSUS</a></li></ul>",
+  "publishedAt": "2024-02-18T13:13:40+09:00"
+}

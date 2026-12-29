@@ -1,0 +1,30 @@
+{
+  "slug": "codex",
+  "type": "post",
+  "title": "Codexを使ってみる",
+  "date": "2025.07.01",
+  "updated": "2025.07.01",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ai",
+      "name": "ai"
+    },
+    {
+      "slug": "codex",
+      "name": "codex"
+    },
+    {
+      "slug": "openai",
+      "name": "openai"
+    }
+  ],
+  "image": "/wp-content/uploads/2025/07/50d68c108d2a06194d0a3d28455ef881.png",
+  "body": "<div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Codexとは</a></li><li><a href=\"#toc2\" tabindex=\"0\">実際に使ってみる</a></li><li><a href=\"#toc3\" tabindex=\"0\">良かった点・気になった点</a></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Codexとは</span></h2><p class=\"wp-block-paragraph\">OpenAIが開発したAIエージェント。自然言語の指示を与えるとプログラムを書いてPRを作ってくれる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">実際に使ってみる</span></h2><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"569\" src=\"/wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-1024x569.png\" alt=\"\" class=\"wp-image-336\" srcset=\"/wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-1024x569.png 1024w, /wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-300x167.png 300w, /wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-768x427.png 768w, /wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-120x68.png 120w, /wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea-160x90.png 160w, /wp-content/uploads/2025/07/8f77295dbcf12917da5934ba25566aea.png 1092w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">GitHubに接続するからGitHubのアカウントでログインする。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"881\" height=\"887\" src=\"/wp-content/uploads/2025/07/5fd3b0cc87f8112f99be24d0f9946c50.png\" alt=\"\" class=\"wp-image-337\" srcset=\"/wp-content/uploads/2025/07/5fd3b0cc87f8112f99be24d0f9946c50.png 881w, /wp-content/uploads/2025/07/5fd3b0cc87f8112f99be24d0f9946c50-298x300.png 298w, /wp-content/uploads/2025/07/5fd3b0cc87f8112f99be24d0f9946c50-150x150.png 150w, /wp-content/uploads/2025/07/5fd3b0cc87f8112f99be24d0f9946c50-768x773.png 768w\" sizes=\"(max-width: 881px) 100vw, 881px\"></figure><p class=\"wp-block-paragraph\">開発環境を用意する。適当なリポジトリを選択する。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"916\" height=\"668\" src=\"/wp-content/uploads/2025/07/352b42baaeef54cacf4210e73db0a2aa.png\" alt=\"\" class=\"wp-image-338\" srcset=\"/wp-content/uploads/2025/07/352b42baaeef54cacf4210e73db0a2aa.png 916w, /wp-content/uploads/2025/07/352b42baaeef54cacf4210e73db0a2aa-300x219.png 300w, /wp-content/uploads/2025/07/352b42baaeef54cacf4210e73db0a2aa-768x560.png 768w\" sizes=\"(max-width: 916px) 100vw, 916px\"></figure><p class=\"wp-block-paragraph\">自動でタスクを用意してくれるのでまずはそのままタスクを開始する。</p><figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"632\" src=\"/wp-content/uploads/2025/07/93a098479ac65f85a038d24244d4300e-1024x632.png\" alt=\"\" class=\"wp-image-339\" srcset=\"/wp-content/uploads/2025/07/93a098479ac65f85a038d24244d4300e-1024x632.png 1024w, /wp-content/uploads/2025/07/93a098479ac65f85a038d24244d4300e-300x185.png 300w, /wp-content/uploads/2025/07/93a098479ac65f85a038d24244d4300e-768x474.png 768w, /wp-content/uploads/2025/07/93a098479ac65f85a038d24244d4300e.png 1063w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">タスクの内容を入力できるので自然言語でタスクを入力する。タスクが始まるとスマホのChatGPTアプリに通知が来る。</p><figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"515\" src=\"/wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21-1024x515.png\" alt=\"\" class=\"wp-image-340\" srcset=\"/wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21-1024x515.png 1024w, /wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21-300x151.png 300w, /wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21-768x386.png 768w, /wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21-1536x772.png 1536w, /wp-content/uploads/2025/07/daa17b165465d342bd621671da83bb21.png 1899w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">タスクが終わるとプログラムを書いてくれる。左のチャット欄からさらに指示を出すことができる。PRのレビューのように行単位でコメントすることもできる。</p><figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"279\" src=\"/wp-content/uploads/2025/07/14fcd46872322c5047b7e58b39d0f10f-1024x279.png\" alt=\"\" class=\"wp-image-341\" srcset=\"/wp-content/uploads/2025/07/14fcd46872322c5047b7e58b39d0f10f-1024x279.png 1024w, /wp-content/uploads/2025/07/14fcd46872322c5047b7e58b39d0f10f-300x82.png 300w, /wp-content/uploads/2025/07/14fcd46872322c5047b7e58b39d0f10f-768x209.png 768w, /wp-content/uploads/2025/07/14fcd46872322c5047b7e58b39d0f10f.png 1340w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">PRを作成してもらうように依頼すると、GitHub上でPRが作成される！</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">良かった点・気になった点</span></h2><p class=\"wp-block-paragraph\">タスクを入力してPRを作ってくれるのは嬉しいが、簡単なタスクでなければ難しそう。変なことを始めてしまった場合、差分を見るのが無駄になるので、大きなタスクを任せるのは向いてなさそう。</p><p class=\"wp-block-paragraph\">ClaudeでもPRを作成できるので、今のところcodexを使おうとは思わないが、2,3年後には、こんな機能が欲しいと言えば実装してテストを書いてPRを出してくれるところまでAIがやるようになるだろう。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">やりたいことを依頼すると勝手にプログラミングしてくれるAIエージェントが進化している。将来的にはAIがバックグラウンドで動いて全てやってくれるようになると思う。</p><p class=\"wp-block-paragraph\">現在の段階ではAIとインタラクティブに小さい変更を確認しながら進めていく方が生産性が上がると思う。</p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2025-07-01T21:54:32+09:00"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "zsh-compinit",
+  "type": "post",
+  "title": "zshでzsh compinit: insecure directoriesを解決する",
+  "date": "2024.12.02",
+  "updated": "2024.12.02",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "compaudit",
+      "name": "compaudit"
+    },
+    {
+      "slug": "compinit",
+      "name": "compinit"
+    },
+    {
+      "slug": "zsh",
+      "name": "zsh"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">macのターミナルを開いたら突然以下のメッセージが出た。</p><pre class=\"wp-block-code\"><code>zsh compinit: insecure directories, run compaudit for list.\nIgnore insecure directories and continue [y] or abort compinit [n]?</code></pre><p class=\"wp-block-paragraph\">[y]を押してほっておいても良いがメッセージが出ないようにする。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">原因</a></li><li><a href=\"#toc2\" tabindex=\"0\">解決する</a><ol><li><a href=\"#toc3\" tabindex=\"0\">compaudit</a></li><li><a href=\"#toc4\" tabindex=\"0\">$fpathのディレクトリ権限をチェック</a></li><li><a href=\"#toc5\" tabindex=\"0\">Zshの再インストール</a></li><li><a href=\"#toc6\" tabindex=\"0\">再度compaudit</a></li></ol></li><li><a href=\"#toc7\" tabindex=\"0\">まとめ</a></li><li><a href=\"#toc8\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">原因</span></h2><p class=\"wp-block-paragraph\">安全ではないディレクトリがあるらしい。</p><p class=\"wp-block-paragraph\">シェル補完を実行するためのファイルのパーミッションが適切でない時に警告として出るらしい。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">解決する</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">compaudit</span></h3><p class=\"wp-block-paragraph\">メッセージにある通りcompauditコマンドを実行してみる</p><pre class=\"wp-block-code\"><code>% compaudit\n%</code></pre><p class=\"wp-block-paragraph\">何も表示されない…</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">$fpathのディレクトリ権限をチェック</span></h3><p class=\"wp-block-paragraph\"><code>ls -ld $fpath</code>で権限を確認する</p><pre class=\"wp-block-code\"><code>% ls -ld $fpath\nls: /usr/local/share/zsh/site-functions: No such file or directory\ndrwxrwxr-x    10 satoshi  admin    320 11 14 14:10 /opt/homebrew/share/zsh/site-functions</code></pre><p class=\"wp-block-paragraph\">権限がおかしかったため権限を修正する</p><pre class=\"wp-block-code\"><code>% sudo chmod -R 755 /opt/homebrew/share/zsh/site-functions\n% sudo chown -R root:wheel /opt/homebrew/share/zsh/site-functions</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc5\">Zshの再インストール</span></h3><pre class=\"wp-block-code\"><code>brew reinstall zsh</code></pre><p class=\"wp-block-paragraph\">権限がおかしくて書き込みができないと言われて、表示されたコマンドの通り権限を修正する</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">再度compaudit</span></h3><pre class=\"wp-block-code\"><code>% compaudit\nThere are insecure directories:\n/opt/homebrew/share/zsh</code></pre><p class=\"wp-block-paragraph\">原因がついに出てきた！権限を修正する</p><pre class=\"wp-block-code\"><code>% sudo chmod -R 755 /opt/homebrew/share/zsh</code></pre><p class=\"wp-block-paragraph\">解決した！</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">まとめ</span></h2><p class=\"wp-block-paragraph\">おそらく <code>/opt/homebrew/share/zsh/site-functions</code>と<code>/opt/homebrew/share/zsh/site-functions</code>の権限がよくなかった。</p><p class=\"wp-block-paragraph\">最初の<code>compaudit</code>コマンドで原因が表示されなかったのは<code>compaudit</code>コマンドが壊れていたからで再インストールしたら原因が表示されるようになった。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">終わりに</span></h2><p class=\"wp-block-paragraph\">ChatGPTに課金して聞いたらすべて解決してくれた！(無課金だと解決してくれなかった)</p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2024-12-02T18:04:36+09:00"
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "google-form-to-discord",
+  "type": "post",
+  "title": "Googleフォームの回答をDiscordに通知する",
+  "date": "2025.11.15",
+  "updated": "2025.11.15",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "discord",
+      "name": "discord"
+    },
+    {
+      "slug": "form",
+      "name": "form"
+    },
+    {
+      "slug": "gas",
+      "name": "gas"
+    },
+    {
+      "slug": "google",
+      "name": "google"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">GAS(Google App Script)を使ってGoogleフォームの回答をDiscordに通知する</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">手順</a><ol><li><a href=\"#toc2\" tabindex=\"0\">DiscordでWebhook URLを作成</a></li><li><a href=\"#toc3\" tabindex=\"0\">Apps Script を作成</a></li><li><a href=\"#toc4\" tabindex=\"0\">トリガーを設定</a></li></ol></li><li><a href=\"#toc5\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">手順</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc2\">DiscordでWebhook URLを作成</span></h3><ul class=\"wp-block-list\"><li>Discord → 通知したいチャンネル → 歯車「チャンネルを編集」 → 「連携サービス」→「Webhook」→「新しいWebhook」→「Webhook URL」をコピー</li></ul><h3 class=\"wp-block-heading\"><span id=\"toc3\">Apps Script を作成</span></h3><ol class=\"wp-block-list\"><li><strong>フォーム回答先のスプレッドシートを開く </strong><ul class=\"wp-block-list\"><li>フォーム編集画面 → 返信タブ → スプレッドシートアイコンで回答先を開く</li></ul></li><li>スプレッドシートのメニュー「拡張機能」→「Apps Script」</li><li>以下のコードを貼る。WEBHOOK_URLは作成したものに置き換える</li></ol><pre class=\"wp-block-code\"><code>/**\n * 初回に一度だけ実行して、DiscordのWebhook URLを保存します。\n * 実行後はこの関数は不要です。下で onFormSubmit が自動で動きます。\n */\nfunction setupWebhook() {\n  const WEBHOOK_URL = 'https://discord.com/api/webhooks/xxxx/xxxx'; // ←Discordで発行したURLに差し替え\n  PropertiesService.getScriptProperties().setProperty('DISCORD_WEBHOOK_URL', WEBHOOK_URL);\n  Logger.log('Saved: ' + WEBHOOK_URL);\n}\n\n/**\n * フォーム送信時に自動実行される（インストール型トリガーを設定）\n * e.namedValues: { 質問項目: [回答文字列], ... }\n */\nfunction onFormSubmit(e) {\n  try {\n    const named = e &amp;&amp; e.namedValues ? e.namedValues : {};\n    const timestamp = new Date();\n\n    // 送信メッセージ（シンプル版）\n    const lines = [];\n    lines.push('**📨 新しいフォーム回答**');\n    lines.push('日時: ' + Utilities.formatDate(timestamp, Session.getScriptTimeZone(), 'yyyy/MM/dd HH:mm:ss'));\n    lines.push(''); // 空行\n    Object.keys(named).forEach((key) =&gt; {\n      const value = Array.isArray(named[key]) ? named[key].join(', ') : named[key];\n      lines.push(`• **${key}**: ${value}`);\n    });\n\n    const content = lines.join('\\n');\n    postToDiscord({\n      content: content.slice(0, 1900), // 文字数保護（Discordは1メッセージ~2000文字目安）\n      username: 'Google Forms Bot',\n    });\n\n  } catch (err) {\n    console.error(err);\n  }\n}\n\n/**\n * Discord WebhookへPOST\n */\nfunction postToDiscord(payload) {\n  const url = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK_URL');\n  if (!url) throw new Error('DISCORD_WEBHOOK_URL is not set. Run setupWebhook() first.');\n\n  const options = {\n    method: 'post',\n    contentType: 'application/json',\n    payload: JSON.stringify(payload),\n    muteHttpExceptions: true,\n  };\n  const res = UrlFetchApp.fetch(url, options);\n  const code = res.getResponseCode();\n  if (code &lt; 200 || code &gt;= 300) {\n    throw new Error('Discord webhook error: ' + code + ' ' + res.getContentText());\n  }\n}\n</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc4\">トリガーを設定</span></h3><ol class=\"wp-block-list\"><li>setupWebhookを実行してWebhook URL をスクリプトプロパティに保存する</li><li>トリガーを追加<ul class=\"wp-block-list\"><li>Apps Script 画面左「トリガー」→「トリガーを追加」</li><li>実行する関数：<code>onFormSubmit</code></li><li>イベントのソース：<code>フォーム送信時</code>（または「スプレッドシートから」→「フォーム送信時」）</li><li>保存（初回は承認が必要）。承認に失敗したらもう一度保存ボタンを押すとうまくいく。</li><li>Failure notification settingsは「Notify me immediately」がおすすめ</li></ul></li></ol><h2 class=\"wp-block-heading\"><span id=\"toc5\">終わりに</span></h2><p class=\"wp-block-paragraph\">ChatGPTに聞けばやり方を教えてくれるのでわからない箇所があれば聞きながらやると良い。</p><p class=\"wp-block-paragraph\">メールよりDiscordの方が通知したい範囲を選べたりするので便利なこともある。</p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2025-11-15T19:06:53+09:00"
+}

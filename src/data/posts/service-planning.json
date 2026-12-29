@@ -1,0 +1,30 @@
+{
+  "slug": "service-planning",
+  "type": "post",
+  "title": "新規サービスを作るときに考えること",
+  "date": "2025.06.09",
+  "updated": "2025.06.09",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "personal",
+      "name": "personal"
+    },
+    {
+      "slug": "plannning",
+      "name": "plannning"
+    },
+    {
+      "slug": "service",
+      "name": "service"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">ソフトウェアエンジニアになると自分のサービスを作りたくなることが何度もある。<strong>個人開発</strong>レベルで注意することを説明する。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Done is better than perfect</a></li><li><a href=\"#toc2\" tabindex=\"0\">ユーザーを獲得する</a></li><li><a href=\"#toc3\" tabindex=\"0\">運用コストがかからないようにする</a></li><li><a href=\"#toc4\" tabindex=\"0\">初見の気持ちを忘れない</a></li><li><a href=\"#toc5\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Done is better than perfect</span></h2><p class=\"wp-block-paragraph\">サービスを作るときはとにかく早くリリースすることが大事！開発のモチベーションが落ちたり時間が確保できなくなることはよくある。モチベーションが高く時間があるときになるべく早くリリースして、ユーザーに使ってもらう。できれば2ヶ月以内にはリリースする。</p><p class=\"wp-block-paragraph\">最低限必要な部分だけをリリースして人気が出そうなら開発を続ければ良い。ユーザー獲得のためにマーケティングするのは後でも良いが、本番環境で動くようにリリースすることは最短の時間で行う。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">ユーザーを獲得する</span></h2><p class=\"wp-block-paragraph\">サービスを作る前に絶対に使ってくれる人を一人は確保する。できれば4,5人いると良い。自分が使いたいサービスだとさらに作りやすい。自分が使わないサービスを作る場合は、周りに4,5人使ってくれる人を見つけてからサービスを開発すると良い。周りに4,5人いなければ一生懸命サービスを開発しても誰も使ってくれない可能性が高い。</p><p class=\"wp-block-paragraph\">自分が使うサービスならサクッと作って使いまくる。使いやすいサービスになれば自分と似たようなことをしたい人が使ってくれることが多い。自分で使ってみてやっぱり使いにくければ失敗ということで、機能を追加・変更するか新しいサービスを作ると良い。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">運用コストがかからないようにする</span></h2><p class=\"wp-block-paragraph\">サービスを運用するときにコストがかかってしまうと継続することが困難になる。なるべくほったらかしで運用できるようにする。収益を得て運用コストを払えるようにすれば良いが、個人開発では難しいことが多い。</p><p class=\"wp-block-paragraph\">運用コストとしては開発時間とサーバー代などのお金がある。VPSを使ったりクラウドサービスを使えば月に1,000円あれば十分である。5,000円くらいまでは支払っても問題ないと思うがそれ以上になると気持ちとして耐えられなくなることもある。運用時の金銭的コストは1サービス多くても5,000円を目安にすると良い。運用時の新規機能開発は当然時間がかかるが、データ入力・監視・問い合わせ対応などで時間がかかるサービスは運用することが難しい。月に10時間以内なら時間を確保できると思うが、毎月10時間かかると更新できなくなり、サービスが成り立たなくなってしまう可能性もある。運用にかかるメンテナンス時間はなるべく0を目指すと良い。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">初見の気持ちを忘れない</span></h2><p class=\"wp-block-paragraph\">サービスを使ってくれるユーザーはほとんどが初見の人になる。自分がよく使っていると機能追加や複雑なUIになることが多いが、初見で機能の大事な部分を使えることが大事だ。一番目立つボタンを2,3個押して機能を使えるのが良い。大事な機能を使ってもらって興味があればその先の機能を使ってくれることも多い。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">終わりに</span></h2><p class=\"wp-block-paragraph\">思いついたことをパッと書いてみた。何か追加があれば随時更新しよう！</p><p class=\"wp-block-paragraph\">モチベーションがあれば個人開発はかなり面白いので継続していきたい！</p>",
+  "publishedAt": "2025-06-09T09:33:41+09:00"
+}

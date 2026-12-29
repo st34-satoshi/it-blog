@@ -1,0 +1,34 @@
+{
+  "slug": "rails-locale-path",
+  "type": "post",
+  "title": "Railsでpathによる言語設定を行う",
+  "date": "2024.04.07",
+  "updated": "2024.04.07",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "language",
+      "name": "language"
+    },
+    {
+      "slug": "locale",
+      "name": "locale"
+    },
+    {
+      "slug": "path",
+      "name": "path"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    }
+  ],
+  "image": null,
+  "body": "<div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">ゴール</a></li><li><a href=\"#toc2\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc3\" tabindex=\"0\">言語切り替えボタンをつける</a></li><li><a href=\"#toc4\" tabindex=\"0\">ymlファイルの作成</a></li><li><a href=\"#toc5\" tabindex=\"0\">表示</a></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">ゴール</span></h2><pre class=\"wp-block-code\"><code>/books/new # 日本語ページ\n/en/books/new # 英語ページ</code></pre><p class=\"wp-block-paragraph\">でアクセスできる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">やること</span></h2><p class=\"wp-block-paragraph\">config/routes.rbに以下を追加。localeをパスに含めても含めなくてもアクセスできるようになる。jaは不要ならつけない。</p><pre class=\"wp-block-code\"><code>scope \"(:locale)\", locale: /en|ja/ do\n  resources :books\nend</code></pre><p class=\"wp-block-paragraph\">config/initializers/locale.rbに以下を記述する。</p><pre class=\"wp-block-code\"><code>I18n.available_locales = [:en, :ja]\n\nI18n.default_locale = :ja</code></pre><p class=\"wp-block-paragraph\">application_controller.rbに以下を追加。</p><pre class=\"wp-block-code\"><code>class ApplicationController &lt; ActionController::Base\n  around_action :switch_locale\n\n  def switch_locale(&amp;action)\n    locale = params[:locale] || I18n.default_locale\n    I18n.with_locale(locale, &amp;action)\n  end\nend</code></pre><p class=\"wp-block-paragraph\">これで言語設定を切り替えることができる。コントローラでputs localeでログを出すと実際に切り替わっていることがわかる。/en/をつけるとlocaleが:enになっている。つけないとデフォルトの:jaになる。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">言語切り替えボタンをつける</span></h3><p class=\"wp-block-paragraph\">ユーザーが言語を切り替えられるように切り替え用のボタンをヘッダーにつける。English/日本語とか。</p><pre class=\"wp-block-code\"><code>&lt;%= link_to 'English', url_for(locale: :en) %&gt;\n&lt;%= link_to '日本語', url_for(locale: nil) %&gt;</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc4\">ymlファイルの作成</span></h3><p class=\"wp-block-paragraph\">config/locales/en.yml</p><pre class=\"wp-block-code\"><code>en:\n  hello: \"Hello world\"</code></pre><p class=\"wp-block-paragraph\">config/locales/ja.yml</p><pre class=\"wp-block-code\"><code>ja:\n  hello: \"こんにちは\"</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc5\">表示</span></h3><p class=\"wp-block-paragraph\">言語を切り替えたいerbファイルで</p><pre class=\"wp-block-code\"><code>&lt;%= t(\"hello\") %&gt;</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc6\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://railsguides.jp/i18n.html\">Rails 国際化（I18n）API – Railsガイド</a></li><li><a href=\"https://www.ccbaxy.xyz/blog/2021/06/17/ruby71/\">Rails i18n で パスで言語を切り替える と 言語指定のパス無し を両立する | Octo’s blog</a></li></ul>",
+  "publishedAt": "2024-04-07T23:54:44+09:00"
+}

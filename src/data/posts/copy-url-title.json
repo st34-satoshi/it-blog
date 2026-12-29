@@ -1,0 +1,50 @@
+{
+  "slug": "copy-url-title",
+  "type": "post",
+  "title": "WebサイトのURLとタイトルをコピペしてブログに貼り付ける方法",
+  "date": "2024.03.11",
+  "updated": "2024.03.11",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "chrome",
+      "name": "chrome"
+    },
+    {
+      "slug": "copy",
+      "name": "copy"
+    },
+    {
+      "slug": "extensions",
+      "name": "extensions"
+    },
+    {
+      "slug": "paste",
+      "name": "paste"
+    },
+    {
+      "slug": "site",
+      "name": "site"
+    },
+    {
+      "slug": "title",
+      "name": "title"
+    },
+    {
+      "slug": "url",
+      "name": "url"
+    },
+    {
+      "slug": "web",
+      "name": "web"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/03/urlCopy.png",
+  "body": "<p class=\"wp-block-paragraph\">ブログを書くときにWebページのリンクを挿入することはよくある。ページのタイトルをテキストで入力してURLをリンクとしてコピペするのは少し手間なので、一発でページタイトルとURLをコピペする。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">動画</a></li><li><a href=\"#toc2\" tabindex=\"0\">やり方</a><ol><li><a href=\"#toc3\" tabindex=\"0\">Chromeの拡張機能であるCreate Linkを追加する</a></li><li><a href=\"#toc4\" tabindex=\"0\">フォーマットを決める</a></li></ol></li><li><a href=\"#toc5\" tabindex=\"0\">ショートカットを割り当てる</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">動画</span></h2><p class=\"wp-block-paragraph\">YouTubeにも解説動画をあげています。動画の方が見やすい方はこちらをご覧ください。</p><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><div class=\"video-container\"><div class=\"video\"><iframe title=\"URLとページタイトルをコピーするショートカットを紹介[Chrome拡張機能 Create Link]\" width=\"1256\" height=\"707\" src=\"https://www.youtube.com/embed/RFdAFohbA8s?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen=\"\"></iframe></div></div></div></figure><h2 class=\"wp-block-heading\"><span id=\"toc2\">やり方</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">Chromeの拡張機能であるCreate Linkを追加する</span></h3><p class=\"wp-block-paragraph\">Create Linkのページ: <a rel=\"noopener\" href=\"https://chromewebstore.google.com/detail/create-link/gcmghdmnkfdbncmnmlkkglmnnhagajbm?hl=ja\" target=\"_blank\">https://chromewebstore.google.com/detail/create-link/gcmghdmnkfdbncmnmlkkglmnnhagajbm?hl=ja</a></p><h3 class=\"wp-block-heading\"><span id=\"toc4\">フォーマットを決める</span></h3><p class=\"wp-block-paragraph\">今回はHTML形式のフォーマットをしているす。</p><pre class=\"wp-block-code\"><code>&lt;a href=\"%url%\"&gt;%htmlEscapedText%&lt;/a&gt;</code></pre><p class=\"wp-block-paragraph\">他にもmarkdown形式など自由に設定できる。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"1020\" height=\"794\" src=\"/wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.38.png\" alt=\"\" class=\"wp-image-80\" srcset=\"/wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.38.png 1020w, /wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.38-300x234.png 300w, /wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.38-768x598.png 768w\" sizes=\"(max-width: 1020px) 100vw, 1020px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc5\">ショートカットを割り当てる</span></h2><p class=\"wp-block-paragraph\">chrome://extensions/shortcutsからショートカットの設定ができる。他で使わない覚えやすいショートカットならなんでも良い。</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"738\" height=\"229\" src=\"/wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.50.png\" alt=\"\" class=\"wp-image-81\" srcset=\"/wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.50.png 738w, /wp-content/uploads/2024/03/Screenshot-2024-03-11-at-16.40.50-300x93.png 300w\" sizes=\"(max-width: 738px) 100vw, 738px\"></figure>",
+  "publishedAt": "2024-03-11T16:43:34+09:00"
+}

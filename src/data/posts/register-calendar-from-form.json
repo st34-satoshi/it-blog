@@ -1,0 +1,42 @@
+{
+  "slug": "register-calendar-from-form",
+  "type": "post",
+  "title": "Googleカレンダーの予定をGoogleフォームから入力する",
+  "date": "2024.02.17",
+  "updated": "2024.02.17",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "app",
+      "name": "app"
+    },
+    {
+      "slug": "calendar",
+      "name": "calendar"
+    },
+    {
+      "slug": "form",
+      "name": "form"
+    },
+    {
+      "slug": "gas",
+      "name": "gas"
+    },
+    {
+      "slug": "google",
+      "name": "google"
+    },
+    {
+      "slug": "script",
+      "name": "script"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image.png",
+  "body": "<p class=\"wp-block-paragraph\">イベントの予約などをGoogle Formsでお客さんにしてもらい、その結果をGoogle Calendarに自動で入力する方法。Googleカレンダーをお客さんにも見えるようにすることで埋まっている予定を伝えることもできる。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">Googleカレンダーの作成</a></li><li><a href=\"#toc2\" tabindex=\"0\">Googleフォームの作成</a></li><li><a href=\"#toc3\" tabindex=\"0\">回答保存時にApps Scriptを使ってカレンダーに登録する</a><ol><li><a href=\"#toc4\" tabindex=\"0\">回答保存しにApps Scriptを発火する</a><ol><li><a href=\"#toc5\" tabindex=\"0\">permissionエラー</a></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">Apps Scriptでフォームの回答を受け取る</a></li><li><a href=\"#toc7\" tabindex=\"0\">カレンダーに登録する</a></li></ol></li><li><a href=\"#toc8\" tabindex=\"0\">終わりに</a></li><li><a href=\"#toc9\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">Googleカレンダーの作成</span></h2><p class=\"wp-block-paragraph\">Googleカレンダーから新しいカレンダーを作成する。</p><p class=\"wp-block-paragraph\">一般の人もアクセスができるようにカレンダーの設定からアクセス許可を一般にする。設定のPublic URLにアクセスすれば誰でもカレンダーを見ることができる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">Googleフォームの作成</span></h2><p class=\"wp-block-paragraph\">Googleフォームで新しいフォームを作成する。日付の項目は必須にしてDate型を選択する。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">回答保存時にApps Scriptを使ってカレンダーに登録する</span></h2><p class=\"wp-block-paragraph\">フォームの回答を保存したときにApps Scriptを発火する。Apps Scriptで回答内容を取得し、カレンダーに保存する。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">回答保存しにApps Scriptを発火する</span></h3><p class=\"wp-block-paragraph\">フォームの詳細からScript Editorを開く。</p><p class=\"wp-block-paragraph\">適当な関数を用意する。</p><p class=\"wp-block-paragraph\">Apps Scriptの左のメニューからTriggerを追加する。event sourceはFrom form, event typeはOn form submitにする。</p><p class=\"wp-block-paragraph\">定期等な回答を送信して、Apps Scriptのoverviewを見るとイベントが発火していることが確認できる。Executionsからログを確認できる。</p><h4 class=\"wp-block-heading\"><span id=\"toc5\">permissionエラー</span></h4><pre class=\"wp-block-code\"><code>Exception: You do not have permission to call FormApp.getActiveForm. Required permissions:</code></pre><p class=\"wp-block-paragraph\">のようなエラーが出ることがある。Apps Scriptの設定からShow “appsscript.json” manifest file in editorにチェックを入れる。<br>以下のようにoauthScopesを追記する。</p><pre class=\"wp-block-code\"><code>{\n  \"timeZone\": \"Asia/Tokyo\",\n  \"dependencies\": {\n  },\n  \"exceptionLogging\": \"STACKDRIVER\",\n  \"runtimeVersion\": \"V8\",\n  \"oauthScopes\": [\n    \"https://www.googleapis.com/auth/forms.currentonly\",\n    \"https://www.googleapis.com/auth/forms\"\n  ]\n}</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc6\">Apps Scriptでフォームの回答を受け取る</span></h3><p class=\"wp-block-paragraph\">トリガーする関数でeventを受け取る。以下サンプルコード。</p><pre class=\"wp-block-code\"><code>function receiveResponse(e) {\n  const itemResponses = e.response.getItemResponses();\n  for (const itemResponse of itemResponses) {\n    // Logs the items' questions and responses to the console.\n    console.log(`Response to the question '${itemResponse.getItem().getTitle()}' was\n      '${itemResponse.getResponse()}'`);\n  }\n}</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc7\">カレンダーに登録する</span></h3><p class=\"wp-block-paragraph\">eventから必要な情報を抜き出してカレンダーに予定を登録する。以下サンプルコード。</p><pre class=\"wp-block-code\"><code>function registCalenderEvent() {\n  const calendarId = '****@group.calendar.google.com';\n  const myCalendar = CalendarApp.getCalendarById(calendarId);\n  let date = new Date();\n  const options = {location: '東京', description: '詳細情報'}\n  myCalendar.createAllDayEvent('新規イベント', date, options);\n}</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc8\">終わりに</span></h2><p class=\"wp-block-paragraph\">やり方がわかれば2,3時間でサクッと実装できる。他にもいろいろできることがありそう！</p><h2 class=\"wp-block-heading\"><span id=\"toc9\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://uncle-gas.com/form-to-calendar/\">Googleフォームの回答内容をGoogleカレンダーに反映する方法 | GASおじさんのブログ</a></li><li><a href=\"https://qiita.com/takatama/items/0d67609b9332c550b9d2\">以下は、フォームへの回答をSlackやGoogle Chatに送信する</a></li><li><a href=\"https://developers.google.com/apps-script/guides/triggers/events?hl=ja#Google%20Forms-events\">イベント オブジェクト &nbsp;|&nbsp; Apps Script &nbsp;|&nbsp; Google for Developers</a></li><li><a href=\"https://developers.google.com/apps-script/reference/calendar/calendar-app?hl=ja#createalldayeventtitle,-date,-options\">Class CalendarApp &nbsp;|&nbsp; Apps Script &nbsp;|&nbsp; Google for Developers</a></li></ul>",
+  "publishedAt": "2024-02-17T14:57:20+09:00"
+}

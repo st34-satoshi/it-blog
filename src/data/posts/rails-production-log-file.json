@@ -1,0 +1,30 @@
+{
+  "slug": "rails-production-log-file",
+  "type": "post",
+  "title": "Rails production環境のログ出力",
+  "date": "2024.03.26",
+  "updated": "2024.03.26",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "log",
+      "name": "log"
+    },
+    {
+      "slug": "production",
+      "name": "production"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">Rails 7.1.3でデフォルトのログが標準出力になっていたのでlog/production.logファイルに出力する方法。</p><h2 class=\"wp-block-heading\">やること</h2><p class=\"wp-block-paragraph\">config/environments/production.rbにlogger設定を書く。</p><pre class=\"wp-block-code\"><code>config.logger = Logger.new('log/production.log', 'monthly')</code></pre>",
+  "publishedAt": "2024-03-26T18:54:17+09:00"
+}

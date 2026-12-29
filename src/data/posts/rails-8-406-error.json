@@ -1,0 +1,34 @@
+{
+  "slug": "rails-8-406-error",
+  "type": "post",
+  "title": "Rails 8で406エラーが出た",
+  "date": "2025.02.21",
+  "updated": "2025.02.21",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "406",
+      "name": "406"
+    },
+    {
+      "slug": "8",
+      "name": "8"
+    },
+    {
+      "slug": "error",
+      "name": "error"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    }
+  ],
+  "image": null,
+  "body": "<div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">解決方法</a></li><li><a href=\"#toc2\" tabindex=\"0\">発生した状況</a></li><li><a href=\"#toc3\" tabindex=\"0\">原因</a></li><li><a href=\"#toc4\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">解決方法</span></h2><p class=\"wp-block-paragraph\">application_controller.rbにある以下の行を削除する</p><pre class=\"wp-block-code\"><code># Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.\nallow_browser versions: :modern</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc2\">発生した状況</span></h2><p class=\"wp-block-paragraph\">Rails 8で開発者モードでモバイルデバイス iPhone 12 Proでページを開いたら406エラーが発生。</p><pre class=\"wp-block-code\"><code>Your browser is not supported. Please upgrade your browser to continue.</code></pre><figure class=\"wp-block-image size-full\"><img fetchpriority=\"high\" decoding=\"async\" width=\"311\" height=\"314\" src=\"/wp-content/uploads/2025/02/406.png\" alt=\"\" class=\"wp-image-290\" srcset=\"/wp-content/uploads/2025/02/406.png 311w, /wp-content/uploads/2025/02/406-297x300.png 297w, /wp-content/uploads/2025/02/406-150x150.png 150w\" sizes=\"(max-width: 311px) 100vw, 311px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc3\">原因</span></h2><p class=\"wp-block-paragraph\">Rails 8では、デフォルトで最新のブラウザ以外からのアクセスは406エラーを返すようにしているらしい。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">終わりに</span></h2><p class=\"wp-block-paragraph\">最新のブラウザを使ってない人がサービスを使えないのは困るので、不要な機能な気がする。昔のブラウザのバージョンを使っている人が変なエラーが出るのも困るけど…</p><p class=\"wp-block-paragraph\">開発者モードでスマホ画面を開けないのはかなり困る。</p>",
+  "publishedAt": "2025-02-21T14:40:40+09:00"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "gmail-alias",
+  "type": "post",
+  "title": "同じメールアドレスで複数のアカウントを作る方法",
+  "date": "2024.07.26",
+  "updated": "2024.07.30",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "alias",
+      "name": "alias"
+    },
+    {
+      "slug": "gmail",
+      "name": "gmail"
+    },
+    {
+      "slug": "mail",
+      "name": "mail"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">XやInstagramで複数のアカウントを作りたいが、メールアドレスが一つしかない時に使える方法を解説。今回はGmailについて解説する。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">動画</a></li><li><a href=\"#toc2\" tabindex=\"0\">結論</a><ol><li><a href=\"#toc3\" tabindex=\"0\">使い方</a></li><li><a href=\"#toc4\" tabindex=\"0\">上限</a></li></ol></li><li><a href=\"#toc5\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">動画</span></h2><p class=\"wp-block-paragraph\">YouTubeでも同じ内容を紹介しています。動画でもぜひご覧ください！</p><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\"><div class=\"video-container\"><div class=\"video\"><iframe title=\"一つのメールアドレスでXやInstagramのアカウントを複数作成する方法！[プラスアドレスを使用したエイリアス]\" width=\"1256\" height=\"707\" src=\"https://www.youtube.com/embed/_KYdgWjqdiA?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen=\"\"></iframe></div></div></div></figure><h2 class=\"wp-block-heading\"><span id=\"toc2\">結論</span></h2><p class=\"wp-block-paragraph\">メールアドレスのアカウント名の後ろの「+1」をつける。+の後に文字をつければ文字はなんでも良い。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">使い方</span></h3><p class=\"wp-block-paragraph\">例えばexample@gmail.comのメールアドレスを登録していたら、二つ目のアカウントではexample+1@gmail.comで登録することができる。example+1@gmail.comに送信されたメールはexample@gmail.comのアカウントから見ることができる。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">上限</span></h3><p class=\"wp-block-paragraph\">エイリアスの上限は1アカウントで30個まで。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">終わりに</span></h2><p class=\"wp-block-paragraph\">メールアドレスのエイリアスは何かと便利なのでぜひ使ってみてください！</p>",
+  "publishedAt": "2024-07-26T17:46:34+09:00"
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "generative-ai-summary",
+  "type": "post",
+  "title": "生成AIサービスまとめ",
+  "date": "2024.09.09",
+  "updated": "2024.09.09",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ai",
+      "name": "ai"
+    },
+    {
+      "slug": "generative",
+      "name": "generative"
+    },
+    {
+      "slug": "list",
+      "name": "list"
+    },
+    {
+      "slug": "summary",
+      "name": "summary"
+    },
+    {
+      "slug": "tool",
+      "name": "tool"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/09/ss-ImageFX-splatoon.png",
+  "body": "<p class=\"wp-block-paragraph\">世の中に溢れている便利な生成AIツールをまとめる。便利なものがどんどん出てくるので随時更新予定。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">チャット</a><ol><li><a href=\"#toc2\" tabindex=\"0\">Chat GPT</a></li></ol></li><li><a href=\"#toc3\" tabindex=\"0\">画像生成</a><ol><li><a href=\"#toc4\" tabindex=\"0\">Image FX</a></li><li><a href=\"#toc5\" tabindex=\"0\">Bing Image Creator</a></li><li><a href=\"#toc6\" tabindex=\"0\">Midjourney</a></li></ol></li><li><a href=\"#toc7\" tabindex=\"0\">音楽</a><ol><li><a href=\"#toc8\" tabindex=\"0\">Suno AI</a></li></ol></li><li><a href=\"#toc9\" tabindex=\"0\">プログラミング</a><ol><li><a href=\"#toc10\" tabindex=\"0\">Cursor</a></li></ol></li><li><a href=\"#toc11\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">チャット</span></h2><p class=\"wp-block-paragraph\">文章の入力に対して文章で答えてくれる。</p><h3 class=\"wp-block-heading\"><span id=\"toc2\">Chat GPT</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://openai.com/chatgpt/\">ChatGPT | OpenAI</a></p><p class=\"wp-block-paragraph\">Open AIが作ったChat GPT。生成AIの中で初期で最も代表的なもの。無料で十分使える。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">画像生成</span></h2><p class=\"wp-block-paragraph\">文章を入力すると画像を生成してくれる。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">Image FX</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://aitestkitchen.withgoogle.com/tools/image-fx\">ImageFX</a></p><figure class=\"wp-block-embed is-type-wp-embed is-provider-it wp-block-embed-it\"><div class=\"wp-block-embed__wrapper\"> <a href=\"/google-image-fx/\" title=\"GoogleのAI Image FXを使ってみる\" class=\"blogcard-wrap internal-blogcard-wrap a-wrap cf\"><div class=\"blogcard internal-blogcard ib-left cf\"><div class=\"blogcard-label internal-blogcard-label\"><span class=\"fa\"></span></div><figure class=\"blogcard-thumbnail internal-blogcard-thumbnail\"><img decoding=\"async\" width=\"160\" height=\"90\" src=\"/wp-content/uploads/2024/09/ss-imagefx-160x90.png\" class=\"blogcard-thumb-image internal-blogcard-thumb-image wp-post-image\" alt=\"\" srcset=\"/wp-content/uploads/2024/09/ss-imagefx-160x90.png 160w, /wp-content/uploads/2024/09/ss-imagefx-120x68.png 120w, /wp-content/uploads/2024/09/ss-imagefx-320x180.png 320w\" sizes=\"(max-width: 160px) 100vw, 160px\"></figure><div class=\"blogcard-content internal-blogcard-content\"><div class=\"blogcard-title internal-blogcard-title\">GoogleのAI Image FXを使ってみる</div><div class=\"blogcard-snippet internal-blogcard-snippet\">Googleの画像生成AIツール「ImageFX」を使ってみる使い方まずはGoogleアカウントでログインする。プロンプトを入力すると画像を生成してくれる。画像の特定箇所を指定してさらに条件を変更することができる。生成した画像で一部おかしい...</div></div><div class=\"blogcard-footer internal-blogcard-footer cf\"><div class=\"blogcard-site internal-blogcard-site\"><div class=\"blogcard-favicon internal-blogcard-favicon\"><img decoding=\"async\" src=\"https://www.google.com/s2/favicons?domain=https://it.stu345.com\" alt=\"\" class=\"blogcard-favicon-image internal-blogcard-favicon-image\" width=\"16\" height=\"16\"></div><div class=\"blogcard-domain internal-blogcard-domain\">it.stu345.com</div></div><div class=\"blogcard-date internal-blogcard-date\"><div class=\"blogcard-post-date internal-blogcard-post-date\">2024.09.09</div></div></div></div></a></div></figure><p class=\"wp-block-paragraph\">Googleが提供している画像生成AI。画像を生成した後に修正したい画像の範囲を指定して追加で修正することができる。無料で使える。</p><h3 class=\"wp-block-heading\"><span id=\"toc5\">Bing Image Creator</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://www.bing.com/images/create\">Bing の Image Creator</a></p><p class=\"wp-block-paragraph\">Microsoftが提供している画像生成サービス。無料だと生成できる画像に制限がある。</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">Midjourney</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://www.midjourney.com/explore?tab=top\">Explore</a></p><p class=\"wp-block-paragraph\">イラスト生成AI。2024年9月9日では有料プランだけで無料では使うことができない。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">音楽</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc8\">Suno AI</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://suno.com/\">Suno</a></p><figure class=\"wp-block-embed is-type-wp-embed is-provider-it wp-block-embed-it\"><div class=\"wp-block-embed__wrapper\"> <a href=\"/suno-ai/\" title=\"Suno AIで音楽を作る！\" class=\"blogcard-wrap internal-blogcard-wrap a-wrap cf\"><div class=\"blogcard internal-blogcard ib-left cf\"><div class=\"blogcard-label internal-blogcard-label\"><span class=\"fa\"></span></div><figure class=\"blogcard-thumbnail internal-blogcard-thumbnail\"><img loading=\"lazy\" decoding=\"async\" src=\"/wp-content/uploads/2024/02/image1-160x90.png\" alt=\"\" class=\" internal-blogcard-thumb-image\" width=\"160\" height=\"90\"></figure><div class=\"blogcard-content internal-blogcard-content\"><div class=\"blogcard-title internal-blogcard-title\">Suno AIで音楽を作る！</div><div class=\"blogcard-snippet internal-blogcard-snippet\">Suno AIを触ってみたらとても簡単に音楽を作れたのでそのやり方を解説する。Suno AIとはSuno AIは生成AIでテキストから音楽を生成するWebサービス。音楽のイメージを入力することで音楽を作ってくれる。また、歌詞を入力することで...</div></div><div class=\"blogcard-footer internal-blogcard-footer cf\"><div class=\"blogcard-site internal-blogcard-site\"><div class=\"blogcard-favicon internal-blogcard-favicon\"><img decoding=\"async\" src=\"https://www.google.com/s2/favicons?domain=https://it.stu345.com\" alt=\"\" class=\"blogcard-favicon-image internal-blogcard-favicon-image\" width=\"16\" height=\"16\"></div><div class=\"blogcard-domain internal-blogcard-domain\">it.stu345.com</div></div><div class=\"blogcard-date internal-blogcard-date\"><div class=\"blogcard-post-date internal-blogcard-post-date\">2024.07.31</div></div></div></div></a></div></figure><p class=\"wp-block-paragraph\">歌詞を自動で生成して音楽を作成して歌ってくれる。無から良さげな音楽を作ってくれる。歌詞は自分好みにカスタマイズできる。</p><h2 class=\"wp-block-heading\"><span id=\"toc9\">プログラミング</span></h2><p class=\"wp-block-paragraph\">プログラミングのアシストをしてくれる。次に入力する内容を予測したり、チャットで開発したい内容を伝えるとプログラミングを書いてくれる。</p><h3 class=\"wp-block-heading\"><span id=\"toc10\">Cursor</span></h3><p class=\"wp-block-paragraph\"><a href=\"https://www.cursor.com/\">Cursor</a></p><p class=\"wp-block-paragraph\">VS Codeをフォークして作れた開発環境。VS Codeの設定がそのまま引き継がれるためVS Codeを使っていた人にはとても使いやすい。無料プランでも十分使えるが、本格的に開発で使うには$20/月の有料プランに加入する必要がある。</p><h2 class=\"wp-block-heading\"><span id=\"toc11\">終わりに</span></h2><p class=\"wp-block-paragraph\">生成AIを無料で提供してくれる会社が多いのは本当にありがたい。必要な時に生成AIをサクッと使えるように日頃からどんなAIがあるかチェックしておきたい。</p>",
+  "publishedAt": "2024-09-09T00:30:25+09:00"
+}

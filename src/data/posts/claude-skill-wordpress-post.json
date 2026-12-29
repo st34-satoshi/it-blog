@@ -1,0 +1,34 @@
+{
+  "slug": "claude-skill-wordpress-post",
+  "type": "post",
+  "title": "Claudeのスキルで WordPress の投稿と編集を自動化する",
+  "date": "2026.07.27",
+  "updated": "2026.07.27",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "ai",
+      "name": "ai"
+    },
+    {
+      "slug": "api",
+      "name": "api"
+    },
+    {
+      "slug": "chrome",
+      "name": "chrome"
+    },
+    {
+      "slug": "claude",
+      "name": "claude"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">ブログの新規投稿と更新のやり方を画面録画で Claude に見せたら、そのまま再利用できるスキル(手順書)になった。ただし素直には動かず、途中でアプローチを2回変えている。この記事自体もそのスキルを使って投稿している。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">やりたかったこと</a></li><li><a href=\"#toc2\" tabindex=\"0\">最初の案: アプリケーションパスワード + REST API</a></li><li><a href=\"#toc3\" tabindex=\"0\">最終形: ログイン済みの Chrome の中から REST API を叩く</a></li><li><a href=\"#toc4\" tabindex=\"0\">投稿する</a></li><li><a href=\"#toc5\" tabindex=\"0\">既存記事を編集する</a></li><li><a href=\"#toc6\" tabindex=\"0\">スキルに書いた運用ルール</a></li><li><a href=\"#toc7\" tabindex=\"0\">ハマったところ</a><ol><li><a href=\"#toc8\" tabindex=\"0\">JavaScript の実行結果が空で返ってくる</a></li><li><a href=\"#toc9\" tabindex=\"0\">rest_cookie_invalid_nonce</a></li><li><a href=\"#toc10\" tabindex=\"0\">環境変数ファイルの値にスペース</a></li></ol></li><li><a href=\"#toc11\" tabindex=\"0\">まとめ</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">やりたかったこと</span></h2><ul class=\"wp-block-list\"><li>記事を書いて公開まで進め、公開 URL を報告してもらう</li><li>既存記事は URL を渡すだけで修正してもらう</li><li>スラッグ・カテゴリー・タグ・アイキャッチのルールを毎回説明しなくて済むようにする</li></ul><h2 class=\"wp-block-heading\"><span id=\"toc2\">最初の案: アプリケーションパスワード + REST API</span></h2><p class=\"wp-block-paragraph\">WordPress は管理画面の プロフィール からアプリケーションパスワードを発行でき、REST API を Basic 認証で叩ける。画面をクリックして回るより速くて確実なので、まずこれで書いた。</p><p class=\"wp-block-paragraph\">ところが Claude のコード実行環境から自分のブログに接続できなかった。</p><pre class=\"wp-block-code\"><code>$ curl -I https://it.stu345.com/\nHTTP/1.1 403 Forbidden\nX-Proxy-Error: blocked-by-allowlist</code></pre><p class=\"wp-block-paragraph\">Claude のサンドボックスは外向き通信が許可リスト方式で、既定では npm や PyPI などのパッケージマネージャにしか出られない。個人プラン(Free / Pro / Max)にはドメインを追加する画面が無く、任意ドメインの許可は Team / Enterprise のオーナーが組織設定から行う機能になっている。つまりアプリケーションパスワードを持っていても、そこからは叩けない。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">最終形: ログイン済みの Chrome の中から REST API を叩く</span></h2><p class=\"wp-block-paragraph\">発想を変えて、ブラウザ拡張(Claude in Chrome)で wp-admin を開き、そのページの中で JavaScript を実行して REST API を呼ぶことにした。すでにログインしているセッションと nonce をそのまま使えるので、パスワードの類は一切不要になる。</p><pre class=\"wp-block-code\"><code>// https://it.stu345.com/wp-admin/ を開いた状態で実行する\nconst n = window.wpApiSettings.nonce;\nconst api = async (path, opt = {}) =&gt; {\n  const r = await fetch('/wp-json/wp/v2' + path, {\n    credentials: 'same-origin',\n    headers: { 'X-WP-Nonce': n, 'Content-Type': 'application/json' },\n    ...opt,\n  });\n  return r.json();\n};</code></pre><p class=\"wp-block-paragraph\">疎通確認はこれだけ。自分のユーザー名が返ってくれば成功。</p><pre class=\"wp-block-code\"><code>const me = await api('/users/me?context=edit');\nJSON.stringify({ slug: me.slug, name: me.name });</code></pre><p class=\"wp-block-paragraph\">結果的に、平文のパスワードをどこにも保存しなくて済み、サンドボックスに外向きの穴も開けなくて済んだ。セキュリティ的にはこちらの方が良い。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">投稿する</span></h2><pre class=\"wp-block-code\"><code>const post = await api('/posts', {\n  method: 'POST',\n  body: JSON.stringify({\n    title: 'タイトル',\n    slug: 'english-slug',\n    content: body,        // Gutenberg のブロック HTML\n    status: 'publish',    // 下書きなら draft\n    categories: [12],\n    tags: [103, 104],\n    featured_media: 123,  // 無ければこの行を省く\n  }),\n});\nJSON.stringify({ id: post.id, link: post.link });</code></pre><p class=\"wp-block-paragraph\">本文はブロック形式(HTML コメント付き)で書く。ここを普通の HTML にすると、編集画面で巨大なクラシックブロック1個になってしまい、後から手で直しにくい。</p><pre class=\"wp-block-code\"><code>&lt;!-- wp:paragraph --&gt;&lt;p&gt;本文&lt;/p&gt;&lt;!-- /wp:paragraph --&gt;\n&lt;!-- wp:heading --&gt;&lt;h2&gt;見出し&lt;/h2&gt;&lt;!-- /wp:heading --&gt;\n&lt;!-- wp:code --&gt;&lt;pre class=\"wp-block-code\"&gt;&lt;code&gt;コマンド&lt;/code&gt;&lt;/pre&gt;&lt;!-- /wp:code --&gt;</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc5\">既存記事を編集する</span></h2><p class=\"wp-block-paragraph\">記事の URL の末尾がスラッグなので、そこから投稿を引ける。編集用の生の本文が欲しいので context=edit を付ける。</p><pre class=\"wp-block-code\"><code>const hits = await api('/posts?context=edit&amp;slug=gmail-to-discord');\nconst p = hits[0];\n\n// 更新\nconst r = await api('/posts/' + p.id, {\n  method: 'POST',\n  body: JSON.stringify({ content: newBody }),\n});\nJSON.stringify({ link: r.link, modified: r.modified });</code></pre><p class=\"wp-block-paragraph\">公開済み記事では status を送らないようにしている。うっかり送ると下書きに戻る事故が起きる。スラッグも被リンクや検索インデックスがあるので、頼まれない限り触らない。</p><h2 class=\"wp-block-heading\"><span id=\"toc6\">スキルに書いた運用ルール</span></h2><p class=\"wp-block-paragraph\">毎回口頭で指示していたことは、全部スキル側に書いて渡した。</p><ul class=\"wp-block-list\"><li>スラッグは必ず英小文字ハイフン区切りにする(日本語タイトルのままだと URL が日本語になる)</li><li>カテゴリーは既存の3つから選ぶ。ID は固定なのでスキルに直書きした</li><li>タグは既存タグを優先して再利用する。乱立させない</li><li>アイキャッチはメディアライブラリの既存画像から選ぶ。新規アップロードはしない。合うものが無ければ無しでよい</li><li>動作確認で作ったテスト投稿は、確認後にゴミ箱へ移す</li></ul><p class=\"wp-block-paragraph\">カテゴリーやタグの ID は、最初に一覧を取って埋め込んでおくと毎回の問い合わせが減る。</p><pre class=\"wp-block-code\"><code>JSON.stringify((await api('/tags?per_page=100&amp;orderby=count&amp;order=desc')).map(t =&gt; t.slug + ':' + t.id));</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc7\">ハマったところ</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc8\">JavaScript の実行結果が空で返ってくる</span></h3><p class=\"wp-block-paragraph\">ページ内で JS を実行するツールは REPL と同じで最後の式の値を返す。async な即時実行関数でオブジェクトを返すと空になったので、最後に JSON.stringify した式を置く形に統一した。</p><h3 class=\"wp-block-heading\"><span id=\"toc9\">rest_cookie_invalid_nonce</span></h3><p class=\"wp-block-paragraph\">nonce には期限がある。長い作業をしていると切れるので、そのときはページを再読み込みして取り直す。</p><h3 class=\"wp-block-heading\"><span id=\"toc10\">環境変数ファイルの値にスペース</span></h3><p class=\"wp-block-paragraph\">これは最初の案のときの話。アプリケーションパスワードは4文字ずつスペース区切りで発行されるので、env ファイルにそのまま書くとシェルが別コマンドとして解釈して落ちる。クォートで囲む必要がある。</p><pre class=\"wp-block-code\"><code># これは壊れる\nWP_APP_PASSWORD=abcd efgh ijkl mnop\n\n# こう書く\nWP_APP_PASSWORD=\"abcd efgh ijkl mnop\"</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc11\">まとめ</span></h2><p class=\"wp-block-paragraph\">やりたいことは「画面を自動操作する」ではなく「投稿という結果を作る」だったので、UI をなぞるのをやめて API を叩く形に落ち着いた。ブラウザのログインセッションを借りると認証情報を持ち回らずに済むので、自分の WordPress を触らせる用途ではこの形が一番手軽だと思う。</p>",
+  "publishedAt": "2026-07-27T16:04:55+09:00"
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "no-space-left-on-device",
+  "type": "post",
+  "title": "VPSでno space left on device",
+  "date": "2024.07.01",
+  "updated": "2026.06.27",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "disk",
+      "name": "disk"
+    },
+    {
+      "slug": "linux",
+      "name": "linux"
+    },
+    {
+      "slug": "server",
+      "name": "server"
+    },
+    {
+      "slug": "vps",
+      "name": "vps"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/image1.png",
+  "body": "<p class=\"wp-block-paragraph\">VPSでWebサーバーをたてていたら「no space left on device」と言われたのでその解決方法。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">原因を探す</a><ol><li><a href=\"#toc2\" tabindex=\"0\">ディスク全体の空き容量を調べる</a></li><li><a href=\"#toc3\" tabindex=\"0\">ディレクトリごとに調査</a></li><li><a href=\"#toc4\" tabindex=\"0\">原因</a></li></ol></li><li><a href=\"#toc5\" tabindex=\"0\">dockerのディスク使用量を減らす</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">原因を探す</span></h2><p class=\"wp-block-paragraph\">no space left on deviceはそのままディスクに容量がない。容量をたくさん使っていて削除しても良いファイルを見つける。</p><h3 class=\"wp-block-heading\"><span id=\"toc2\">ディスク全体の空き容量を調べる</span></h3><pre class=\"wp-block-code\"><code>$df -h</code></pre><p class=\"wp-block-paragraph\">でディスク内のどこで容量を使っているかを調べる。</p><pre class=\"wp-block-code\"><code>$ df -h\nFilesystem      Size  Used Avail Use% Mounted on\n中略\n/dev/vda3        21G   20G  9.6M 100% /\n中略</code></pre><p class=\"wp-block-paragraph\">こんな感じで出てきた。/dev/vda3で100%使っていてMounted onが/なので/以下でたくさんディスクを使っていることがわかる。(当たり前)</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">ディレクトリごとに調査</span></h3><pre class=\"wp-block-code\"><code>$ cd /\n$ sudo du -sh ./* | sort -hr</code></pre><p class=\"wp-block-paragraph\">で多くのディスクを使っているディレクトリを調べて、cdしていく。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">原因</span></h3><p class=\"wp-block-paragraph\">前回調査したときもそうだった気がするが、やっぱり悪いのは/var/lib/docker。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">dockerのディスク使用量を減らす</span></h2><p class=\"wp-block-paragraph\">(これからは最初からdockerが悪いと決めつけて良いかも)</p><p class=\"wp-block-paragraph\">Dockerのディスク使用量を確認する。</p><pre class=\"wp-block-code\"><code>$docker system df</code></pre><p class=\"wp-block-paragraph\">よくわからないので不要なイメージとコンテナを削除する</p><pre class=\"wp-block-code\"><code>$ docker image prune\n$ docker container prune</code></pre><p class=\"wp-block-paragraph\">それでも減らなければ$docker images から不要なものを削除していく。$docker rmi image_id</p><p class=\"wp-block-paragraph\">$docker images でびっくりするけど普通に1G超えるイメージ多すぎる…</p>",
+  "publishedAt": "2024-07-01T10:40:38+09:00"
+}

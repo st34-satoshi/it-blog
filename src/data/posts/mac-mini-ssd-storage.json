@@ -1,0 +1,30 @@
+{
+  "slug": "mac-mini-ssd-storage",
+  "type": "post",
+  "title": "Mac miniに外部SSDをつけてストレージを増やす",
+  "date": "2024.11.23",
+  "updated": "2024.11.23",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "disk",
+      "name": "disk"
+    },
+    {
+      "slug": "mac",
+      "name": "mac"
+    },
+    {
+      "slug": "ssd",
+      "name": "ssd"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/11/ss-disk-speed.png",
+  "body": "<p class=\"wp-block-paragraph\">Mac miniを4年くらい使ってストレージがカツカツになったため外部SSDをつけてみることにした。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">現状</a></li><li><a href=\"#toc2\" tabindex=\"0\">SSDを購入</a></li><li><a href=\"#toc3\" tabindex=\"0\">SSDを差し込む</a><ol><li><a href=\"#toc4\" tabindex=\"0\">ディスクユーティリティ</a></li><li><a href=\"#toc5\" tabindex=\"0\">写真</a></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">ディスクのスピードを計測する</a></li><li><a href=\"#toc7\" tabindex=\"0\">参考サイト</a></li><li><a href=\"#toc8\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">現状</span></h2><p class=\"wp-block-paragraph\">Docker buildをしようとするとときどきストレージ不足が原因でエラーが発生する。その度にdocker image pruneとかをしたり、ゴミ箱を空にしたり、容量の大きいファイルを削除していたが、対応するのが面倒になった。</p><p class=\"wp-block-paragraph\">ゴミ箱が30GBくらいあって空にしてようやく50GBくらい使えるようになった。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"482\" height=\"122\" src=\"/wp-content/uploads/2024/11/ss-mac-storage.png\" alt=\"\" class=\"wp-image-246\" srcset=\"/wp-content/uploads/2024/11/ss-mac-storage.png 482w, /wp-content/uploads/2024/11/ss-mac-storage-300x76.png 300w\" sizes=\"(max-width: 482px) 100vw, 482px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc2\">SSDを購入</span></h2><p class=\"wp-block-paragraph\">Mac miniを使っているため外付けのSSDを購入することにした。つけっぱなしでストレージとして使う予定。Macbookで持ち歩く場合はつけっぱなしで使うわけには行かなそう。</p><p class=\"wp-block-paragraph\">サクッと調べて良さそうだった1TBのSSDを購入した。次の日の朝に届いてとても良い。</p><p class=\"wp-block-paragraph\"><a rel=\"noopener\" href=\"http://www.amazon.co.jp/dp/B0CGW1FQV4\" data-type=\"link\" data-id=\"www.amazon.co.jp/dp/B0CGW1FQV4\" target=\"_blank\">【Amazon.co.jp限定】Crucial(クルーシャル) X9 外付け SSD 1TB USB3.2/Type-C Gen2対応 最大読込速度1050MB/秒 正規代理店保証品 Mylio Offer付属モデル CT1000X9SSD902</a></p><p class=\"wp-block-paragraph\">type-cのケーブルがついていてそのまま繋ぐことができる。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">SSDを差し込む</span></h2><p class=\"wp-block-paragraph\">Finderを開いてSSDが差し込まれたことを確認する。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">ディスクユーティリティ</span></h3><p class=\"wp-block-paragraph\">アプリケーションの検索からディスクユーティリティを開く。残り49GBだったことがわかった。</p><figure class=\"wp-block-image size-large\"><img decoding=\"async\" width=\"1024\" height=\"481\" src=\"/wp-content/uploads/2024/11/ss-disk-utility-1024x481.png\" alt=\"\" class=\"wp-image-248\" srcset=\"/wp-content/uploads/2024/11/ss-disk-utility-1024x481.png 1024w, /wp-content/uploads/2024/11/ss-disk-utility-300x141.png 300w, /wp-content/uploads/2024/11/ss-disk-utility-768x361.png 768w, /wp-content/uploads/2024/11/ss-disk-utility.png 1080w\" sizes=\"(max-width: 1024px) 100vw, 1024px\"></figure><p class=\"wp-block-paragraph\">外部のCrucial X9が接続されていることがわかる。</p><p class=\"wp-block-paragraph\">これで1TBのストレージが追加されたのでアプリごとに外部SSDを使うようにする。</p><h3 class=\"wp-block-heading\"><span id=\"toc5\">写真</span></h3><p class=\"wp-block-paragraph\">写真アプリが50GBあったので外部SSDに移してみる。</p><ol class=\"wp-block-list\"><li>写真アプリを開く</li><li>写真-&gt;環境設定-&gt;一般から現在のライブラリの場所を確認する</li><li>Finderを開いて Photos Library.photoslibraryを外部SSDにドラッグ&amp;ドロップする(50GBあるため時間がかかる15分くらいかかった)</li><li>外部ストレージに保存したphotoslibraryをダブルクリックしてこっちをデフォルトにする</li><li>元々あったphotoslibraryを削除する</li></ol><h2 class=\"wp-block-heading\"><span id=\"toc6\">ディスクのスピードを計測する</span></h2><p class=\"wp-block-paragraph\">転送速度が遅い気がしたので計測してみる。<a href=\"https://apps.apple.com/jp/app/blackmagic-disk-speed-test/id425264550?mt=12\" data-type=\"link\" data-id=\"https://apps.apple.com/jp/app/blackmagic-disk-speed-test/id425264550?mt=12\">Blackmagic Disk Speed Test</a> を使う。</p><p class=\"wp-block-paragraph\">書き込みは760~860MB/s, 読み込みは720~800MB/sくらいだった</p><figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"667\" height=\"690\" src=\"/wp-content/uploads/2024/11/ss-disk-speed.png\" alt=\"\" class=\"wp-image-253\" srcset=\"/wp-content/uploads/2024/11/ss-disk-speed.png 667w, /wp-content/uploads/2024/11/ss-disk-speed-290x300.png 290w\" sizes=\"(max-width: 667px) 100vw, 667px\"></figure><h2 class=\"wp-block-heading\"><span id=\"toc7\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://support.apple.com/ja-jp/guide/photos/pht1ed9b966d/mac\">Macで写真やビデオの保存場所を変更する – Apple サポート (日本)</a></li></ul><h2 class=\"wp-block-heading\"><span id=\"toc8\">終わりに</span></h2><p class=\"wp-block-paragraph\">dockerなどのアプリケーションで外部SSDを使うのは速度が遅くなりそうな気がする。</p><p class=\"wp-block-paragraph\">普段使わない写真や大きなデータは外部SSDに保存するようにしよう。</p>",
+  "publishedAt": "2024-11-23T00:57:01+09:00"
+}

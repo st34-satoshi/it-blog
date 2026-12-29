@@ -1,0 +1,30 @@
+{
+  "slug": "upload-youtube",
+  "type": "post",
+  "title": "YouTubeに動画を投稿する方法",
+  "date": "2024.07.30",
+  "updated": "2024.07.30",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "imovie",
+      "name": "imovie"
+    },
+    {
+      "slug": "movie",
+      "name": "movie"
+    },
+    {
+      "slug": "youtube",
+      "name": "youtube"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/02/cropped-cropped-image1.png",
+  "body": "<p class=\"wp-block-paragraph\">YouTubeに動画を無料で投稿するやり方を解説。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">タイトルを決める</a></li><li><a href=\"#toc2\" tabindex=\"0\">サムネを作る</a></li><li><a href=\"#toc3\" tabindex=\"0\">構成を決める</a></li><li><a href=\"#toc4\" tabindex=\"0\">動画を撮影する</a></li><li><a href=\"#toc5\" tabindex=\"0\">動画を編集する</a></li><li><a href=\"#toc6\" tabindex=\"0\">YouTubeに動画を投稿する</a></li><li><a href=\"#toc7\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">タイトルを決める</span></h2><p class=\"wp-block-paragraph\">作りたい動画の内容を考えてタイトルを決める。中身を作ってからタイトルを決める方法もあるが、最初にタイトルを決めた方が進めやすい。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">サムネを作る</span></h2><p class=\"wp-block-paragraph\">タイトルが決まったらサムネを作る。Canvaを使うとサムネのテンプレートがたくさんあり簡単に作ることができる。サブタイトルや画像など動画をイメージしながら作成する。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">構成を決める</span></h2><p class=\"wp-block-paragraph\">サムネを作ってから動画の構成を決める。Canvaでスライドを作りながら中身を考える。細かい文言まで決める必要はないが、スライドとどの画面を共有するかは決める。</p><h2 class=\"wp-block-heading\"><span id=\"toc4\">動画を撮影する</span></h2><p class=\"wp-block-paragraph\">QuickTime Playerを使って画面を収録する。説明しながら進める場合は音声を録音する。音声は後から動画を編集するときに追加することもできる。</p><p class=\"wp-block-paragraph\">動画を撮影するときはこまめに区切って中身を編集しながら撮影した方が失敗が少ない。まとめて撮影すると撮影に失敗していたときにショックがでかい。慣れてきたらまとめて撮影してまとめて編集した方が楽になる。</p><h2 class=\"wp-block-heading\"><span id=\"toc5\">動画を編集する</span></h2><p class=\"wp-block-paragraph\">iMovieで動画を編集する。必要があれば音声を追加したり動画を撮り直したりする。</p><p class=\"wp-block-paragraph\"><a href=\"https://bgmer.net/\" data-type=\"link\" data-id=\"https://bgmer.net/\">BGMer</a>で無料のBGMを入手できる。こだわりができるまでは無料のもので十分。小さな音でBGMを入れることで動画が見やすくなる。</p><h2 class=\"wp-block-heading\"><span id=\"toc6\">YouTubeに動画を投稿する</span></h2><p class=\"wp-block-paragraph\">動画の編集が終わったら動画を出力してYouTubeに投稿する。タイトルとサムネは作ったものを最終確認して投稿する。概要欄は面倒に感じるがしっかり書く。概要欄のテンプレートを用意する方が楽かもしれない。動画が投稿されたら数分待って確認する(直後はうまく再生できないことがある)。コメントを書く場合は何か書いても良い。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">終わりに</span></h2><p class=\"wp-block-paragraph\">久しぶりにYouTubeに動画を投稿しようとしてやり方を忘れていたので備忘録として書いてみた。無料で動画を投稿するやり方だが、慣れてきたらより便利な有料ソフトの解説も書いていきたい！</p><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2024-07-30T14:37:08+09:00"
+}

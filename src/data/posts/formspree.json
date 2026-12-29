@@ -1,0 +1,26 @@
+{
+  "slug": "formspree",
+  "type": "post",
+  "title": "静的HTMLのページにフォームを作る",
+  "date": "2025.04.11",
+  "updated": "2025.04.11",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "form",
+      "name": "form"
+    },
+    {
+      "slug": "html",
+      "name": "html"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">HTMLを置いているだけのホームページでフォームを追加してみた。</p><p class=\"wp-block-paragraph\"><a href=\"https://formspree.io/\" data-type=\"link\" data-id=\"https://formspree.io/\">Formspree</a>を使うと簡単にフォームを作成することができる。</p><p class=\"wp-block-paragraph\">HTMLでフォームを作成し、ポスト先をformspreeにする。アカウントを作ってフォームを作成すると、フォームのパラメータを良い感じに保存してくれる。とても簡単。</p><p class=\"wp-block-paragraph\">リクエストが届くとメールを送自動で送ってくれる。</p><p class=\"wp-block-paragraph\">毎月50件以上のリクエストが届くと有料プランに入る必要がある。</p>",
+  "publishedAt": "2025-04-11T20:21:27+09:00"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "keycastr",
+  "type": "post",
+  "title": "リアルタイムでキーボード入力を表示する: KeyCastrの使い方",
+  "date": "2024.03.11",
+  "updated": "2024.03.11",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "keyboard",
+      "name": "keyboard"
+    },
+    {
+      "slug": "keycastr",
+      "name": "keycastr"
+    },
+    {
+      "slug": "realtime",
+      "name": "realtime"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">パソコンの使い方を説明するためにキーボードの入力を画面に表示してみる。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">インストール</a></li><li><a href=\"#toc2\" tabindex=\"0\">設定</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">インストール</span></h2><p class=\"wp-block-paragraph\">GitHubの<a href=\"https://github.com/keycastr/keycastr\">KeyCastr</a> を参考にそのまま実行する。</p><pre class=\"wp-block-code\"><code>brew install --cask keycastr</code></pre><h2 class=\"wp-block-heading\"><span id=\"toc2\">設定</span></h2><p class=\"wp-block-paragraph\">Security &amp; Privacyから許可をすると入力時に画面に出力される。</p><p class=\"wp-block-paragraph\">KeyCastrのアプリを開いて文字の大きさなどを設定できる。</p><p class=\"wp-block-paragraph\">ドラッグ&amp;ドロップでどこに表示するかを変更できる。</p>",
+  "publishedAt": "2024-03-11T16:59:02+09:00"
+}

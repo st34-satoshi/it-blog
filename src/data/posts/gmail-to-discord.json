@@ -1,0 +1,46 @@
+{
+  "slug": "gmail-to-discord",
+  "type": "post",
+  "title": "Gmailで受信したメールをDiscordに転送する",
+  "date": "2024.10.08",
+  "updated": "2024.10.10",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "app",
+      "name": "app"
+    },
+    {
+      "slug": "discord",
+      "name": "discord"
+    },
+    {
+      "slug": "gas",
+      "name": "gas"
+    },
+    {
+      "slug": "gmail",
+      "name": "gmail"
+    },
+    {
+      "slug": "google",
+      "name": "google"
+    },
+    {
+      "slug": "mail",
+      "name": "mail"
+    },
+    {
+      "slug": "script",
+      "name": "script"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">Gmailの通知に気づかずDiscordはよくみるのでgmailを受信したらDiscordに転送する設定をした。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">DiscordのWebhook urlを取得</a></li><li><a href=\"#toc2\" tabindex=\"0\">Gmailで受信したメールを取得する</a><ol><li><a href=\"#toc3\" tabindex=\"0\">Gmailで受信したメールをスプレッドシートに書き出す</a></li><li><a href=\"#toc4\" tabindex=\"0\">Discordに転送する</a><ol><li><a href=\"#toc5\" tabindex=\"0\">Discordのuser idを取得する</a></li></ol></li></ol></li><li><a href=\"#toc6\" tabindex=\"0\">GASを定期実行する</a></li><li><a href=\"#toc7\" tabindex=\"0\">動作確認</a></li><li><a href=\"#toc8\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">DiscordのWebhook urlを取得</span></h2><p class=\"wp-block-paragraph\">Discordのチャンネル名の横にある歯車マーク-&gt;Integrations-&gt;Webhooks-&gt;New Webhookから新しいWebhookを作成する。作成したWebhookを選択してWebhook URLをコピーする。名前は使わないがわかりやすい名前にする。</p><p class=\"wp-block-paragraph\">このWebhook URLを使うことで指定したチャンネルにメッセージを送信できる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">Gmailで受信したメールを取得する</span></h2><p class=\"wp-block-paragraph\">Gmailでメールを受信したときに発生するトリガーはないため、定期的にメッセージを確認する必要がある。今回はスプレッドシートに書き出して、すでに新規メッセージか既知のメッセージかを判断する。スプレッドシートを使わず、メッセージを既読にする方法もある。</p><h3 class=\"wp-block-heading\"><span id=\"toc3\">Gmailで受信したメールをスプレッドシートに書き出す</span></h3><p class=\"wp-block-paragraph\">スプレッドシートを新規に作成する。日付・タイトルだけ記入する。</p><figure class=\"wp-block-image size-full\"><img decoding=\"async\" width=\"636\" height=\"50\" src=\"/wp-content/uploads/2024/10/ss-gmailToDiscord.png\" alt=\"\" class=\"wp-image-237\" srcset=\"/wp-content/uploads/2024/10/ss-gmailToDiscord.png 636w, /wp-content/uploads/2024/10/ss-gmailToDiscord-300x24.png 300w\" sizes=\"(max-width: 636px) 100vw, 636px\"></figure><p class=\"wp-block-paragraph\">Extensions-&gt;App ScriptからApp Scriptを開いて以下のコードをコピペする。</p><p class=\"wp-block-paragraph\">日付+件名を一位のキーとする。sendEmailToDiscordは後述する。</p><pre class=\"wp-block-code\"><code>function saveGmailToSheet() {\n  // スプレッドシートを取得\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();\n\n  // 既にスプレッドシートにある件名と日付を取得\n  var lastRow = sheet.getLastRow();\n\n  var existingData = sheet.getRange(1, 1, lastRow, 2).getValues(); // 日付と件名の2列を取得\n  var existingEntries = existingData.map(function(row) {\n    var formattedDate = Utilities.formatDate(new Date(row[0]), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');\n    return formattedDate + row[1]; // 日付と件名を結合して1つの文字列にする\n  });\n\n  // Gmailから最新のスレッドを取得 (受信トレイの最初の10スレッド)\n  var threads = GmailApp.getInboxThreads(0, 10);\n  \n  var newEntries = []; // 新しいメールを記録するためのリスト\n\n  for (var i = 0; i &lt; threads.length; i++) {\n    var message = threads[i].getMessages()[0];\n    var date = message.getDate();\n    var subject = message.getSubject();\n\n    // 日付と件名を結合して比較するための文字列\n    var dateString = Utilities.formatDate(date, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');\n    var uniqueEntry = dateString + subject;\n\n    // 日付と件名が既にスプレッドシートにあるか確認\n    if (!existingEntries.includes(uniqueEntry)) {\n      newEntries.push([date, subject]); // 新しいメールをリストに追加\n      // discordに送信する\n      sendEmailToDiscord(message);\n    }\n  }\n\n  // 新しいデータがあればスプレッドシートに追記\n  if (newEntries.length &gt; 0) {\n    sheet.getRange(lastRow + 1, 1, newEntries.length, 2).setValues(newEntries);\n  } else {\n    Logger.log(\"新しいメールはありません。\");\n  }\n}</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc4\">Discordに転送する</span></h3><p class=\"wp-block-paragraph\">Gmailで新規のメッセージを受信したらその内容をDiscordに転送する。</p><p class=\"wp-block-paragraph\">以下のコードをApp Scriptにコピペする。Webhook URLのチャンネルにメッセージを送る。</p><pre class=\"wp-block-code\"><code>function sendEmailToDiscord(message) {\n  var discordWebhookUrl = \"https://discord.com/api/webhooks/YOUR_WEBHOOK_URL\"; // Webhook URLをここに貼り付ける\n  var subject = message.getSubject(); // メールの件名\n  var from = message.getFrom(); // 送信者\n  var body = message.getPlainBody(); // メール本文\n\n  const user_id = 'user_id'; // メンションするために必要\n  const mention = `&lt;@${user_id}&gt;`;\n  var payload = JSON.stringify({\n    \"content\": mention +　\"\\n新しいメールが届きました\\n**件名**: \" + subject + \"\\n**送信者**: \" + from + \"\\n**内容**: \" + body\n  });\n\n  var options = {\n    \"method\": \"post\",\n    \"contentType\": \"application/json\",\n    \"payload\": payload\n  };\n\n  UrlFetchApp.fetch(discordWebhookUrl, options);\n}</code></pre><h4 class=\"wp-block-heading\"><span id=\"toc5\">Discordのuser idを取得する</span></h4><p class=\"wp-block-paragraph\">ユーザーをメンションしたいときはuser idを取得する必要がある。特にメンションが必要なければコードのmention部分を削除する。</p><p class=\"wp-block-paragraph\">Discordの左下の歯車マーク-&gt;左メニューのAdvancedからDeveloper Modeをオンにする。</p><p class=\"wp-block-paragraph\">Developer Modeをオンの状態でユーザーのアイコンを右クリックするとCopy User IDが表示される。おそらく18桁の数字。</p><h2 class=\"wp-block-heading\"><span id=\"toc6\">GASを定期実行する</span></h2><p class=\"wp-block-paragraph\">saveGmailToSheet関数を実行すれば新規のメールをDiscordに転送してくれる。この関数を定期的に実行する。1分か5分おきに実行するのがおすすめ。</p><p class=\"wp-block-paragraph\">App Scriptの左メニューからTriggersを選択する。右下のAdd Triggerでトリガーを追加する。</p><p class=\"wp-block-paragraph\">実行する関数を選択する。ここではsaveGmailToSheetを選択する。</p><p class=\"wp-block-paragraph\">Select event sourceをTime-drivenにする。Minutes timer, Every 5 minutesを選択する。</p><p class=\"wp-block-paragraph\">Failure notification settingsはNotify me immediatelyを選択する。</p><p class=\"wp-block-paragraph\">これで定期的に関数が実行される。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">動作確認</span></h2><p class=\"wp-block-paragraph\">実際にメールを送ってみると5分以内にDiscordにメッセージが飛んでくる。最初は1分おきにトリガーを実行しても良いかもしれない。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">終わりに</span></h2><p class=\"wp-block-paragraph\">ChatGPTにやり方を聞きながら進めたら簡単にできた。GASすごい！</p><p class=\"wp-block-paragraph\">返信も取得したい場合は以下のように書くとできる。</p><pre class=\"wp-block-code\"><code>var messages = threads[i].getMessages();\n// スレッド内のメッセージを逆順でチェック（最新のメッセージから確認）\nfor (var j = messages.length - 1; j &gt;= 0; j--) {\n}</code></pre><p class=\"wp-block-paragraph\">自分が返信で送ったメールを飛ばすように以下のように判定する。</p><pre class=\"wp-block-code\"><code>var myEmail = Session.getActiveUser().getEmail();\nif (sender !== myEmail) {\n}</code></pre><p class=\"wp-block-paragraph\"></p>",
+  "publishedAt": "2024-10-08T22:42:09+09:00"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "rails-erd-er",
+  "type": "post",
+  "title": "rails-erdでER図を作る",
+  "date": "2024.09.23",
+  "updated": "2024.09.23",
+  "categories": [
+    {
+      "slug": "programing",
+      "name": "programing"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "er",
+      "name": "er"
+    },
+    {
+      "slug": "erd",
+      "name": "erd"
+    },
+    {
+      "slug": "rails",
+      "name": "rails"
+    }
+  ],
+  "image": "/wp-content/uploads/2024/09/ss-erd.png",
+  "body": "<p class=\"wp-block-paragraph\">Railsで開発をしているときデータベース設計をすることはないが、ER図を見せることがあったのでrails-erdで作ってみる。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">完成したER図</a></li><li><a href=\"#toc2\" tabindex=\"0\">やること</a><ol><li><a href=\"#toc3\" tabindex=\"0\">graphvizをインストール</a></li><li><a href=\"#toc4\" tabindex=\"0\">rails-erdをインストール</a></li><li><a href=\"#toc5\" tabindex=\"0\">rails-erdの初期設定</a></li><li><a href=\"#toc6\" tabindex=\"0\">ER図を作成</a></li></ol></li><li><a href=\"#toc7\" tabindex=\"0\">終わりに</a></li><li><a href=\"#toc8\" tabindex=\"0\">参考サイト</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">完成したER図</span></h2><div data-wp-interactive=\"core/file\" class=\"wp-block-file\"><object data-wp-bind--hidden=\"!state.hasPdfPreview\" hidden=\"\" class=\"wp-block-file__embed\" data=\"https://it.stu345.com/wp-content/uploads/2024/09/erd.pdf\" type=\"application/pdf\" style=\"width:100%;height:600px\" aria-label=\"erdの埋め込み。\"></object><a id=\"wp-block-file--media-8c166410-e4d3-4cc9-ad37-c8671e11bbb9\" href=\"/wp-content/uploads/2024/09/erd.pdf\">erd</a><a href=\"/wp-content/uploads/2024/09/erd.pdf\" class=\"wp-block-file__button wp-element-button\" download=\"\" aria-describedby=\"wp-block-file--media-8c166410-e4d3-4cc9-ad37-c8671e11bbb9\">ダウンロード</a></div><p class=\"wp-block-paragraph\">PDFでいい感じに作ってくれる。テーブル名を変更したり色々なオプションがるので細かく書く必要があれば都度修正できる。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">やること</span></h2><h3 class=\"wp-block-heading\"><span id=\"toc3\">graphvizをインストール</span></h3><pre class=\"wp-block-code\"><code>brew install graphviz</code></pre><p class=\"wp-block-paragraph\">でインストールできる。LInuxやWindowsは<a href=\"https://graphviz.org/download/\">Download | Graphviz</a>を参考にインストールできる。</p><h3 class=\"wp-block-heading\"><span id=\"toc4\">rails-erdをインストール</span></h3><p class=\"wp-block-paragraph\">Gemfileに以下の行を追加すして<code>bundle install</code>する。</p><pre class=\"wp-block-code\"><code>gem 'rails-erd', group: :development</code></pre><h3 class=\"wp-block-heading\"><span id=\"toc5\">rails-erdの初期設定</span></h3><pre class=\"wp-block-code\"><code>bundle exec rails g erd:install</code></pre><p class=\"wp-block-paragraph\">でlib/tasks/auto_generate_diagram.rakeファイルができる。</p><p class=\"wp-block-paragraph\">ここで<code>bundle exec rails db:migrate</code>を実行すると以下のエラーが出る。</p><pre class=\"wp-block-code\"><code>Running via Spring preloader in process 27\nrake aborted!\nNameError: uninitialized constant RailsERD</code></pre><p class=\"wp-block-paragraph\">Rails 7から初期化の呼び出しの順番が変わったみたい？解決方法がわからなかったため、コメントアウトすることにする。migration時に自動でER図を更新しないようにする。</p><pre class=\"wp-block-code\"><code>if Rails.env.development?\n  # RailsERD.load_tasks # migration時には何もしない\nend</code></pre><p class=\"wp-block-paragraph\">lib/tasks/auto_generate_diagram.rakeファイルを削除しても良い。</p><h3 class=\"wp-block-heading\"><span id=\"toc6\">ER図を作成</span></h3><pre class=\"wp-block-code\"><code>bundle exec erd</code></pre><p class=\"wp-block-paragraph\">でerd.pdfができる。</p><h2 class=\"wp-block-heading\"><span id=\"toc7\">終わりに</span></h2><p class=\"wp-block-paragraph\">とても簡単にER図を作成することができた。</p><p class=\"wp-block-paragraph\">そもそもER図を見せることがあまりないので使うことはなさそうだが、いつか使えるかも。</p><p class=\"wp-block-paragraph\">初見の人向けのプロジェクト説明として使う場合は、誤解を与えないか注意する必要がある。</p><h2 class=\"wp-block-heading\"><span id=\"toc8\">参考サイト</span></h2><ul class=\"wp-block-list\"><li><a href=\"https://zenn.dev/tochisuke/articles/240ab7ae11b0cf\">【Rails】ER図くれって言われたのでrails-erd使ってみた</a></li><li><a href=\"https://github.com/voormedia/rails-erd\">voormedia/rails-erd: Generate Entity-Relationship Diagrams for Rails applications</a></li><li><a href=\"https://github.com/voormedia/rails-erd/issues/282\">NameError when running rails db:migrate · Issue #282 · voormedia/rails-erd</a></li></ul>",
+  "publishedAt": "2024-09-23T12:56:33+09:00"
+}

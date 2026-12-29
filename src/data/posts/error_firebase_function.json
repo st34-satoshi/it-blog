@@ -1,0 +1,34 @@
+{
+  "slug": "error_firebase_function",
+  "type": "post",
+  "title": "FirebaseのFunctionが更新されない",
+  "date": "2025.09.27",
+  "updated": "2025.09.27",
+  "categories": [
+    {
+      "slug": "uncategorized",
+      "name": "未分類"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "cloud",
+      "name": "cloud"
+    },
+    {
+      "slug": "firebase",
+      "name": "firebase"
+    },
+    {
+      "slug": "function",
+      "name": "function"
+    },
+    {
+      "slug": "google",
+      "name": "google"
+    }
+  ],
+  "image": null,
+  "body": "<p class=\"wp-block-paragraph\">FirebaseのFunctionをデプロイしても昔の状態のまま更新されなかった時の解決策。</p><div id=\"toc\" class=\"toc tnt-number toc-center tnt-number border-element\"><input type=\"checkbox\" class=\"toc-checkbox\" id=\"toc-checkbox-1\" checked=\"\"><label class=\"toc-title\" for=\"toc-checkbox-1\">目次</label><div class=\"toc-content\"><ol class=\"toc-list open\"><li><a href=\"#toc1\" tabindex=\"0\">発生した問題</a></li><li><a href=\"#toc2\" tabindex=\"0\">解決策</a></li><li><a href=\"#toc3\" tabindex=\"0\">終わりに</a></li></ol></div></div><h2 class=\"wp-block-heading\"><span id=\"toc1\">発生した問題</span></h2><pre class=\"wp-block-code\"><code>firebase deploy --only functions</code></pre><p class=\"wp-block-paragraph\">でfunctionを実行してデプロイ成功のログは出るがGoogle Cloudのログを見ても昔のまま更新されていない。</p><h2 class=\"wp-block-heading\"><span id=\"toc2\">解決策</span></h2><p class=\"wp-block-paragraph\">package.jsonのmainを変更して解決した。</p><pre class=\"wp-block-code\"><code>package.json\n{\n  ...\n  \"main\": \"lib/src/index.js\"\n  ...\n}</code></pre><p class=\"wp-block-paragraph\">lib/index.jsにビルドずみのファイルが保存されていた気がするが、lib/src/index.jsに変更されていたことが原因だった。</p><h2 class=\"wp-block-heading\"><span id=\"toc3\">終わりに</span></h2><p class=\"wp-block-paragraph\">deployコマンドでどこのコードがデプロイされているか理解してないとデバッグに時間がかかるな。。。</p>",
+  "publishedAt": "2025-09-27T15:26:17+09:00"
+}
