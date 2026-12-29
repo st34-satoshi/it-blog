@@ -39,6 +39,6 @@ Cloudflare Workers BuildsにGitHubリポジトリを接続し、次の設定を�
 | プレビューコマンド | `npx wrangler preview` |
 | ルートディレクトリ | リポジトリのルート |
 
-接続後は `main` へのpushで自動的にビルド・デプロイされます。現在は仮公開用に `workers.dev` を有効にし、全ページに `noindex` を付けています。WordPressから独自ドメインを切り替える前に表示、動画、検索、サイトマップ、広告・アクセス解析を確認してください。切り替えは別途実施し、完了後は `workers_dev` の無効化と `noindex` の見直しが必要です。
+接続後は `main` へのpushで自動的にビルド・デプロイされます。現在は仮公開用に [workers.dev](https://it-blog.st34-satoshi.workers.dev/) を有効にし、全ページに `noindex` を付けています。WordPressから独自ドメインを切り替える前に表示、動画、検索、サイトマップ、広告・アクセス解析を確認してください。切り替えは別途実施し、完了後は `workers_dev` の無効化と `noindex` の見直しが必要です。
 
 ローカルでCloudflareの配信動作を確認する場合は `npm run preview:cloudflare` を使います。GitHub ActionsではPRと `main` へのpush時にファイルサイズとサイト内参照を検査します。
