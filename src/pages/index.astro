@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import pages from '../data/pages.json';
+const posts=pages.filter(p=>p.slug!=='about').sort((a,b)=>b.date.localeCompare(a.date));
+---
+<Base title="投稿一覧"><h1>投稿一覧</h1><div class="date">2024.03.05　2025.08.14</div><div class="toc">目次<ol><li><a href="#recent">新着記事</a></li><li><a href="#posts">記事一覧</a></li></ol></div><h2 id="recent">新着記事</h2><ul class="entries">{posts.map(post=><li><a href={`/${post.slug}/`}>{post.title}</a></li>)}</ul><h2 id="posts">記事一覧</h2><ul class="entries">{posts.map(post=><li><a href={`/${post.slug}/`}>{post.title}</a></li>)}</ul></Base>
