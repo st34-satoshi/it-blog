@@ -41,6 +41,8 @@ Cloudflare Workers BuildsにGitHubリポジトリを接続し、次の設定を�
 
 `main` へのpushで自動的にビルド・デプロイされます。本番ビルドにはCloudflareのBuild variablesで `SITE_ENV=production` を設定します。仮公開先の [workers.dev](https://it-blog.st34-satoshi.workers.dev/) とPRプレビューは `X-Robots-Tag` などで検索対象から除外し、広告・アクセス解析を実行しません。
 
+本番の `it.stu345.com/*` は `wrangler.jsonc` のWorkerルートで配信し、既存のAレコードをプロキシしています。旧サイトへの切り戻しが必要な場合は、対象DNSレコードのプロキシを無効にして旧サーバーへの接続を復元します。DNS設定のバックアップはCloudflareから別途保存してください。
+
 ローカルでCloudflareの配信動作を確認する場合は `npm run preview:cloudflare` を使います。GitHub ActionsではPRと `main` へのpush時にファイルサイズとサイト内参照を検査します。
 
 ## 広告

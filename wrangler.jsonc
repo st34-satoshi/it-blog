@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-29",
   "workers_dev": true,
   "previews": {},
+  "routes": [{ "pattern": "it.stu345.com/*", "zone_name": "stu345.com" }],
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
